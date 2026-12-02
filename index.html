@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090B" />
+  <link rel="icon" type="image/png" href="./img/Logo-fx.png" />
+
+  <title>Fx Pirotecnia | Catálogo de Pirotecnia y Pedidos por WhatsApp</title>
+  <meta
+    name="description"
+    content="Fx Pirotecnia — Catálogo en línea con carrito de compras y pedidos directos por WhatsApp. Chispitas, trueno, crisantemos y baterías."
+  />
+
+  <!-- Open Graph / Redes Sociales -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:site_name" content="Fx Pirotecnia" />
+  <meta property="og:title" content="Fx Pirotecnia | Catálogo de Pirotecnia" />
+  <meta
+    property="og:description"
+    content="Elige tus productos, arma tu carrito con total automático y envía tu pedido directo por WhatsApp."
+  />
+  <meta property="og:image" content="./img/og-cover.svg" />
+
+  <!-- Tipografía Google Fonts (font-display: swap) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Datos Estructurados Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Fx Pirotecnia",
+    "description": "Catálogo de pirotecnia con pedidos directos por WhatsApp.",
+    "image": "./img/og-cover.svg",
+    "telephone": "+52 55 7924 3593",
+    "priceRange": "$$"
+  }
+  </script>
+
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalogo">Ir directo al catálogo</a>
+
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =========================================================================
+       1. HEADER STICKY CON BUSCADOR Y CARRITO
+       ========================================================================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Fx Pirotecnia — Inicio">
+        <span class="brand-mark">
+          <img src="./img/Logo-fx.png" alt="Logo Fx Pirotecnia" class="brand-logo" width="38" height="38" />
+        </span>
+        <span class="brand-name" data-store-name>Fx Pirotecnia</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Navegación principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#seguridad">Seguridad</a>
+        <a href="#ubicacion">Pedidos WhatsApp</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-search-wrap">
+          <label for="header-search" class="sr-only">Buscar pirotecnia</label>
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+            <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="header-search"
+            class="search-input"
+            placeholder="Buscar producto o calibre..."
+            autocomplete="off"
+          />
+        </div>
+
+        <button
+          type="button"
+          id="open-cart-btn"
+          class="cart-trigger"
+          aria-label="Abrir carrito de pedido"
+          aria-controls="cart-drawer"
+          aria-expanded="false"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6H21L19.5 14.5H8L6 6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M6 6L5 3H2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="9.5" cy="19" r="1.5" fill="currentColor"/>
+            <circle cx="18" cy="19" r="1.5" fill="currentColor"/>
+          </svg>
+          <span class="cart-trigger-label">Carrito</span>
+          <span id="header-cart-count" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================================
+         2. HERO COMPACTO (FX PIROTECNIA)
+         ========================================================================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-meta">
+          <span class="pill-badge">FX PIROTECNIA · CATÁLOGO OFICIAL</span>
+          <span class="hero-rating">
+            Atención directa por WhatsApp: <strong>55 7924 3593</strong>
+          </span>
+        </div>
+
+        <h1 id="hero-title" class="hero-title">Pirotecnia de alto impacto, directo a tu WhatsApp</h1>
+        <p class="hero-subtitle">
+          Explora los productos disponibles de <strong>Fx Pirotecnia</strong>, agrégalos a tu carrito con suma automática y envía tu lista en un clic.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#catalogo" class="btn btn-primary">Explorar Catálogo</a>
+          <a
+            href="https://wa.me/525579243593?text=Hola%20Fx%20Pirotecnia%2C%20me%20interesa%20cotizar%20productos."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary"
+          >
+            WhatsApp Directo
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3. BARRA DE FILTROS STICKY + BUSCADOR SINCRONIZADO
+         ========================================================================= -->
+    <div class="filter-bar" id="filter-bar" role="region" aria-label="Filtros del catálogo">
+      <div class="container filter-bar-inner">
+        <div class="category-pills" id="category-pills" role="tablist" aria-label="Categorías de pirotecnia">
+          <button type="button" class="filter-pill is-active" data-category="Todos" role="tab" aria-selected="true">
+            Todos
+          </button>
+          <button type="button" class="filter-pill" data-category="Infantil y Cracker" role="tab" aria-selected="false">
+            Infantil y Cracker
+          </button>
+          <button type="button" class="filter-pill" data-category="Trueno" role="tab" aria-selected="false">
+            Trueno
+          </button>
+          <button type="button" class="filter-pill" data-category="Crisantemos" role="tab" aria-selected="false">
+            Crisantemos
+          </button>
+          <button type="button" class="filter-pill" data-category="Baterías" role="tab" aria-selected="false">
+            Baterías
+          </button>
+        </div>
+
+        <div class="filter-search-wrap">
+          <label for="catalog-search" class="sr-only">Filtrar catálogo por nombre</label>
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+            <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="catalog-search"
+            class="search-input"
+            placeholder="Buscar en catálogo..."
+            autocomplete="off"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         4. GRID DE PRODUCTOS (RENDERIZADO DESDE `PRODUCTS` EN script.js)
+         ========================================================================= -->
+    <section id="catalogo" class="section catalog-section" aria-labelledby="catalogo-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">CATÁLOGO DISPONIBLE</span>
+            <h2 id="catalogo-title" class="section-title">Productos Fx Pirotecnia</h2>
+          </div>
+          <p id="catalog-count" class="catalog-count" aria-live="polite"></p>
+        </div>
+
+        <div id="product-grid" class="product-grid">
+          <!-- Tarjetas inyectadas dinámicamente por script.js -->
+        </div>
+
+        <div id="catalog-empty" class="empty-state" hidden>
+          <p>No encontramos productos con esa búsqueda o categoría.</p>
+          <button type="button" id="reset-filters-btn" class="btn btn-secondary">Ver todo el catálogo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. PAQUETES ARMADOS (.optional — oculto mientras no se definan combos)
+         ========================================================================= -->
+    <section id="paquetes" class="section optional combos-section" hidden aria-labelledby="paquetes-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">AHORRA EN GRUPO</span>
+            <h2 id="paquetes-title" class="section-title">Paquetes Armados</h2>
+          </div>
+        </div>
+        <div id="combos-grid" class="combos-grid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. CASTILLOS Y EVENTOS (.optional — oculto por defecto en esta demo)
+         ========================================================================= -->
+    <section id="eventos" class="section optional events-section" hidden aria-labelledby="eventos-title">
+      <div class="container">
+        <h2 id="eventos-title" class="section-title">Eventos Especiales</h2>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         7. SEGURIDAD Y USO RESPONSABLE
+         ========================================================================= -->
+    <section id="seguridad" class="section safety-section" aria-labelledby="seguridad-title">
+      <div class="container">
+        <div class="safety-banner">
+          <div class="safety-intro">
+            <span class="eyebrow">USO RESPONSABLE</span>
+            <h2 id="seguridad-title" class="section-title">Disfruta con seguridad</h2>
+          </div>
+          <div class="safety-grid">
+            <div class="safety-item">
+              <strong>Supervisión adulta</strong>
+              <span>La juguetería infantil siempre debe usarse bajo vigilancia de un adulto.</span>
+            </div>
+            <div class="safety-item">
+              <strong>Espacios abiertos</strong>
+              <span>Enciende sobre superficies planas, lejos de cables, árboles y vehículos.</span>
+            </div>
+            <div class="safety-item">
+              <strong>Nunca en la mano</strong>
+              <span>Respeta la mecha, aléjate tras encender y no reenciendas piezas fallidas.</span>
+            </div>
+            <div class="safety-item">
+              <strong>Almacenamiento seco</strong>
+              <span>Guarda en lugar fresco, ventilado y lejos de fuentes de calor o chispas.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         8. CONTACTO DIRECTO Y CÓMO PEDIR
+         ========================================================================= -->
+    <section id="ubicacion" class="section location-section" aria-labelledby="ubicacion-title">
+      <div class="container">
+        <div class="location-layout">
+          <div class="location-card">
+            <span class="eyebrow">ATENCIÓN DIRECTA</span>
+            <h2 id="ubicacion-title" class="section-title">Confirma tu pedido por WhatsApp</h2>
+
+            <dl class="contact-list">
+              <div>
+                <dt>Negocio</dt>
+                <dd data-store-name>Fx Pirotecnia</dd>
+              </div>
+              <div>
+                <dt>Contacto</dt>
+                <dd>Ángel</dd>
+              </div>
+              <div>
+                <dt>WhatsApp para pedidos</dt>
+                <dd>
+                  <a href="tel:+525579243593" class="inline-link">55 7924 3593</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Entrega</dt>
+                <dd>Punto a convenir o envío a cotizar al confirmar tu pedido</dd>
+              </div>
+            </dl>
+
+            <div class="location-actions">
+              <a
+                href="https://wa.me/525579243593?text=Hola%20Fx%20Pirotecnia%2C%20quiero%20hacer%20una%20consulta."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                Escribir por WhatsApp →
+              </a>
+            </div>
+          </div>
+
+          <div class="steps-card">
+            <div>
+              <span class="eyebrow">COMPRA EN 3 PASOS</span>
+              <h3 class="card-heading">¿Cómo funciona tu carrito?</h3>
+            </div>
+            <ol class="steps-list">
+              <li>
+                <span class="step-num">1</span>
+                <div>
+                  <strong>Elige tus piezas</strong>
+                  <span>Selecciona la cantidad en el contador de cada producto y pulsa "+ Agregar".</span>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div>
+                  <strong>Edita en el carrito</strong>
+                  <span>Usa los botones − / + o escribe directamente el número de piezas para ajustar tu total.</span>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div>
+                  <strong>Envía a WhatsApp</strong>
+                  <span>Se genera el mensaje completo con tu lista y total directo al 55 7924 3593.</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <span class="brand-mark brand-mark--sm" aria-hidden="true">
+            <img src="./img/Logo-fx.png" alt="" class="brand-logo" width="28" height="28" />
+          </span>
+          <strong data-store-name>Fx Pirotecnia</strong>
+        </div>
+        <p class="muted">Catálogo web con carrito y pedidos directos por WhatsApp · 55 7924 3593</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Enlaces rápidos">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#seguridad">Seguridad</a>
+        <a href="#ubicacion">Pedidos WhatsApp</a>
+      </nav>
+
+      <p class="footer-copy muted">
+        © <span id="current-year"></span> <span data-store-name>Fx Pirotecnia</span>. Venta sujeta a disponibilidad y normativa local vigente.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       BARRA FLOTANTE MÓVIL DEL CARRITO (SE MUESTRA SOLO CON ÍTEMS EN MÓVIL)
+       ========================================================================= -->
+  <button
+    type="button"
+    id="mobile-cart-bar"
+    class="mobile-cart-bar"
+    aria-label="Abrir carrito de pedido"
+    hidden
+  >
+    <span id="mobile-cart-summary">Ver carrito (0) — $0 MXN</span>
+    <span aria-hidden="true">→</span>
+  </button>
+
+  <!-- =========================================================================
+       CARRITO LATERAL (SLIDE-OVER DRAWER)
+       ========================================================================= -->
+  <div id="cart-overlay" class="cart-overlay" hidden></div>
+
+  <aside
+    id="cart-drawer"
+    class="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-title"
+    aria-hidden="true"
+    tabindex="-1"
+  >
+    <div class="cart-drawer-header">
+      <div>
+        <h2 id="cart-title" class="cart-title">Tu Pedido</h2>
+        <p class="cart-subtitle muted" id="cart-drawer-count">0 artículos</p>
+      </div>
+      <div class="cart-header-actions">
+        <button type="button" id="clear-cart-btn" class="text-btn" hidden>Vaciar</button>
+        <button type="button" id="close-cart-btn" class="icon-btn" aria-label="Cerrar carrito">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="cart-drawer-body">
+      <div id="cart-empty" class="cart-empty">
+        <p>Tu carrito está vacío.</p>
+        <p class="muted">Agrega productos del catálogo para calcular tu total y enviarlo por WhatsApp.</p>
+        <a href="#catalogo" id="cart-browse-link" class="btn btn-secondary">Explorar catálogo</a>
+      </div>
+
+      <ul id="cart-items-list" class="cart-items-list">
+        <!-- Ítems del carrito renderizados por script.js -->
+      </ul>
+    </div>
+
+    <div id="cart-drawer-footer" class="cart-drawer-footer" hidden>
+      <fieldset class="delivery-selector">
+        <legend>Modalidad de entrega</legend>
+        <div class="delivery-options">
+          <label class="delivery-pill">
+            <input type="radio" name="deliveryMethod" value="Punto a convenir" checked />
+            <span>Punto a convenir</span>
+          </label>
+          <label class="delivery-pill">
+            <input type="radio" name="deliveryMethod" value="Cotizar envío" />
+            <span>Cotizar envío</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="cart-customer-field">
+        <label for="cart-customer-name">Tu nombre (opcional)</label>
+        <input type="text" id="cart-customer-name" placeholder="Ej. Carlos" autocomplete="name" />
+      </div>
+
+      <div class="cart-total-row">
+        <span>Total estimado</span>
+        <strong id="cart-total-amount" class="cart-total-price">$0 MXN</strong>
+      </div>
+
+      <a
+        id="cart-whatsapp-btn"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary btn-full"
+      >
+        Enviar pedido por WhatsApp →
+      </a>
+    </div>
+  </aside>
+</body>
+</html>
