@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Imagen temporal pendiente de asignar">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#FF4DA6" stop-opacity="0.20"/>
+      <stop offset="65%" stop-color="#141418" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="1"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#09090B"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <rect x="28" y="28" width="744" height="544" rx="20" fill="none" stroke="#FF4DA6" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="10 8"/>
+  <g stroke="#FF4DA6" stroke-width="3" fill="none" stroke-linecap="round">
+    <line x1="400" y1="130" x2="400" y2="190"/>
+    <line x1="400" y1="270" x2="400" y2="330"/>
+    <line x1="300" y1="230" x2="360" y2="230"/>
+    <line x1="440" y1="230" x2="500" y2="230"/>
+    <line x1="330" y1="160" x2="372" y2="202"/>
+    <line x1="428" y1="258" x2="470" y2="300"/>
+    <line x1="470" y1="160" x2="428" y2="202"/>
+    <line x1="372" y1="258" x2="330" y2="300"/>
+    <circle cx="400" cy="230" r="14" stroke="#FFFFFF" fill="#FF4DA6" fill-opacity="0.35"/>
+  </g>
+  <rect x="235" y="370" width="330" height="46" rx="23" fill="#FF4DA6"/>
+  <text x="400" y="400" text-anchor="middle" fill="#09090B" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" letter-spacing="2.5">IMAGEN TEMPORAL</text>
+  <text x="400" y="458" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.88" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">FX PIROTECNIA</text>
+  <text x="400" y="490" text-anchor="middle" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="14">Pendiente confirmar foto del producto</text>
+</svg>

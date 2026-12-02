@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Fx Pirotecnia — Catálogo en línea">
+  <defs>
+    <radialGradient id="glow" cx="72%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FF4DA6" stop-opacity="0.32"/>
+      <stop offset="65%" stop-color="#09090B" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#09090B"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="64" y="64" width="1072" height="502" rx="28" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2"/>
+  <text x="110" y="250" fill="#FF4DA6" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" letter-spacing="4">CATÁLOGO Y PEDIDOS POR WHATSAPP</text>
+  <text x="110" y="340" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="72" font-weight="800">FX Pirotecnia</text>
+  <text x="110" y="405" fill="#D4D4D8" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="500">Chispitas, trueno, crisantemos y baterías al instante.</text>
+  <rect x="110" y="455" width="320" height="54" rx="27" fill="#FF4DA6"/>
+  <text x="270" y="490" text-anchor="middle" fill="#09090B" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800">PEDIR POR WHATSAPP</text>
+</svg>
