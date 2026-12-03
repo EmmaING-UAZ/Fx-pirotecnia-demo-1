@@ -5,7 +5,6 @@
    ========================================================================== */
 const STORE = {
   name: 'FX Pirotecnia',
-  contactName: 'Ángel',
   whatsapp: '525579243593',
   phoneDisplay: '55 7924 3593',
   currency: 'MXN',
@@ -20,7 +19,7 @@ const COLLABORATORS = [
   { slug: 'la-polvora', name: 'La Pólvora', logo: './img/logo-la-polvora.webp', w: 75, h: 19, url: '' },
   { slug: 'fama', name: 'F.A.M.A.', logo: './img/logo-fama.webp', w: 37, h: 22, url: '' },
   { slug: 'romel', name: 'Pirotecnia Romel', logo: './img/logo-romel.webp', w: 40, h: 22, url: '' },
-  { slug: 'hermanos-villedas', name: 'Hermanos Villedas', logo: null, url: '' }
+  { slug: 'hermanos-villedas', name: 'Hermanos Villedas', logo: './img/logo-hermanos-villedas.webp', w: 25, h: 25, url: '' }
 ];
 
 /* ==========================================================================
@@ -433,6 +432,122 @@ const PRODUCTS = [
     inStock: true,
     isTempImage: false,
     featuredLanding: false
+  },
+
+  // --- Candelas (solicitud del cliente: faltante por cotizar e incluir fotos) ---
+  {
+    id: 'fx-candela-10',
+    name: 'Candela romana 10 tiros',
+    category: 'Candelas',
+    badge: 'Candelas · Ref.',
+    shots: '10 perlas de color',
+    pricePiece: 0,
+    unitLabel: 'Precio por confirmar',
+    image: './img/imagen-temporal.svg',
+    alt: 'Candela romana de 10 tiros — Imagen temporal',
+    inStock: true,
+    isTempImage: true,
+    featuredLanding: false
+  },
+  {
+    id: 'fx-candela-20',
+    name: 'Candela romana 20 tiros',
+    category: 'Candelas',
+    badge: 'Candelas · Ref.',
+    shots: '20 perlas / cometas',
+    pricePiece: 0,
+    unitLabel: 'Precio por confirmar',
+    image: './img/imagen-temporal.svg',
+    alt: 'Candela romana de 20 tiros — Imagen temporal',
+    inStock: true,
+    isTempImage: true,
+    featuredLanding: false
+  },
+  {
+    id: 'fx-candela-multiefecto',
+    name: 'Candela profesional multiefecto',
+    category: 'Candelas',
+    badge: 'Candelas · Ref.',
+    shots: 'Ráfaga de altura',
+    pricePiece: 0,
+    unitLabel: 'Precio por confirmar',
+    image: './img/imagen-temporal.svg',
+    alt: 'Candela profesional multiefecto — Imagen temporal',
+    inStock: true,
+    isTempImage: true,
+    featuredLanding: false
+  },
+
+  // --- Referencias tradicionales de juguetería comercial más vendida ---
+  {
+    id: 'fx-luces-bengala',
+    name: 'Luces de bengala (chispitas)',
+    category: 'Juguetería Comercial',
+    badge: 'Clásico familiar',
+    shots: 'Caja / manojo tradicional',
+    pricePiece: 0,
+    unitLabel: 'Precio por confirmar',
+    image: './img/imagen-temporal.svg',
+    alt: 'Luces de bengala tradicionales — Imagen temporal',
+    inStock: true,
+    isTempImage: true,
+    featuredLanding: false
+  },
+  {
+    id: 'fx-ollitas-luz',
+    name: 'Ollitas de luz tricolor',
+    category: 'Juguetería Comercial',
+    badge: 'Clásico de piso',
+    shots: 'Fuente luminosa de piso',
+    pricePiece: 0,
+    unitLabel: 'Precio por confirmar',
+    image: './img/imagen-temporal.svg',
+    alt: 'Ollitas de luz tricolor — Imagen temporal',
+    inStock: true,
+    isTempImage: true,
+    featuredLanding: false
+  },
+  {
+    id: 'fx-cohete-silbador',
+    name: 'Cohete silbador tradicional',
+    category: 'Juguetería Comercial',
+    badge: 'Comercial · Vara',
+    shots: 'Silbido en ascenso',
+    pricePiece: 0,
+    unitLabel: 'Precio por confirmar',
+    image: './img/imagen-temporal.svg',
+    alt: 'Cohete silbador tradicional — Imagen temporal',
+    inStock: true,
+    isTempImage: true,
+    featuredLanding: false
+  },
+  {
+    id: 'fx-huevo-dragon',
+    name: 'Huevo de dragón / tronador',
+    category: 'Juguetería Comercial',
+    badge: 'Comercial · Cracker',
+    shots: 'Chasquido de piso',
+    pricePiece: 0,
+    unitLabel: 'Precio por confirmar',
+    image: './img/imagen-temporal.svg',
+    alt: 'Huevo de dragón — Imagen temporal',
+    inStock: true,
+    isTempImage: true,
+    featuredLanding: false
+  },
+  {
+    id: 'fx-mariposas',
+    name: 'Mariposas luminosas',
+    category: 'Juguetería Comercial',
+    badge: 'Comercial · Luz',
+    shots: 'Ascenso con destello',
+    pricePiece: 0,
+    unitLabel: 'Precio por confirmar',
+    image: './img/imagen-temporal.svg',
+    alt: 'Mariposas luminosas — Imagen temporal',
+    inStock: true,
+    isTempImage: true,
+    featuredLanding: false
   }
 ];
 
@@ -442,6 +557,7 @@ const PRODUCTS = [
 const CART_KEY = 'fx_pirotecnia_prod_cart_v1';
 const DELIVERY_KEY = 'fx_pirotecnia_prod_delivery_v1';
 const CUSTOMER_KEY = 'fx_pirotecnia_prod_customer_v1';
+const ZONE_KEY = 'fx_pirotecnia_prod_zone_v1';
 
 const $ = (id) => document.getElementById(id);
 
@@ -460,6 +576,7 @@ const state = {
   cart: Array.isArray(getStore(CART_KEY, [])) ? getStore(CART_KEY, []) : [],
   deliveryMethod: getStore(DELIVERY_KEY, 'Punto a convenir'),
   customerName: typeof getStore(CUSTOMER_KEY, '') === 'string' ? getStore(CUSTOMER_KEY, '') : '',
+  deliveryZone: typeof getStore(ZONE_KEY, '') === 'string' ? getStore(ZONE_KEY, '') : '',
   lastFocused: null
 };
 
@@ -481,7 +598,11 @@ const dom = {
   catalogCount: $('catalog-count'),
   catalogEmpty: $('catalog-empty'),
   resetFiltersBtn: $('reset-filters-btn'),
+  catalogInquiryWa: $('catalog-inquiry-wa'),
+  emptyInquiryWa: $('empty-inquiry-wa'),
   eventForm: $('event-quote-form'),
+  eventType: $('event-type'),
+  eventNotes: $('event-notes'),
   eventError: $('event-form-error'),
   eventResult: $('event-quote-result'),
   eventWaLink: $('event-wa-link'),
@@ -496,6 +617,7 @@ const dom = {
   cartFooter: $('cart-drawer-footer'),
   cartDrawerCount: $('cart-drawer-count'),
   cartCustomerName: $('cart-customer-name'),
+  cartDeliveryZone: $('cart-delivery-zone'),
   cartTotalAmount: $('cart-total-amount'),
   cartWhatsappBtn: $('cart-whatsapp-btn'),
   cartBrowseLink: $('cart-browse-link'),
@@ -659,6 +781,16 @@ function renderLandingFeatured() {
   dom.landingProductGrid.innerHTML = featured.map((p, idx) => productCardHtml(p, idx)).join('');
 }
 
+function syncInquiryLinks() {
+  const cleanQ = state.query.trim();
+  const msg = cleanQ
+    ? `Hola *${STORE.name}*, busco el producto "${cleanQ}" (no lo encontré en el catálogo o lo conozco con otro nombre). ¿Lo manejan o me lo pueden conseguir?`
+    : `Hola *${STORE.name}*, estoy buscando un producto que no encontré en el catálogo o lo conozco con otro nombre. ¿Me pueden ayudar a conseguirlo y cotizarlo?`;
+  const href = waUrl(msg);
+  if (dom.catalogInquiryWa) dom.catalogInquiryWa.href = href;
+  if (dom.emptyInquiryWa) dom.emptyInquiryWa.href = href;
+}
+
 function renderStoreCatalog() {
   if (!dom.productGrid) return;
   const q = norm(state.query);
@@ -672,6 +804,7 @@ function renderStoreCatalog() {
   }
   if (dom.catalogEmpty) dom.catalogEmpty.hidden = items.length > 0;
   dom.productGrid.innerHTML = items.length ? items.map((p, idx) => productCardHtml(p, idx)).join('') : '';
+  syncInquiryLinks();
 }
 
 function setSearchQuery(value) {
@@ -739,7 +872,7 @@ function flashBtn(btn, defaultLabel, addedLabel = '✓ Agregado') {
 function buildWhatsappMessage(amountTotal, hasUnpriced) {
   const qtyTotal = state.cart.reduce((s, i) => s + i.qty, 0);
   const lines = [
-    `Hola *${STORE.name}* (${STORE.contactName}), quiero realizar el siguiente pedido:`,
+    `Hola *${STORE.name}*, me gustaría realizar el siguiente pedido:`,
     '',
     ...state.cart.map((i) => (
       i.unitPrice > 0
@@ -754,10 +887,12 @@ function buildWhatsappMessage(amountTotal, hasUnpriced) {
     `*Modalidad:* ${state.deliveryMethod}`
   ];
 
+  const cleanZone = state.deliveryZone.trim();
   const cleanName = state.customerName.trim();
+  if (cleanZone) lines.push(`*Zona / Ciudad:* ${cleanZone}`);
   if (cleanName) lines.push(`*Cliente:* ${cleanName}`);
 
-  lines.push('', '¿Me confirman disponibilidad, precios y entrega?');
+  lines.push('', '¿Me confirman disponibilidad, precios y logística de entrega?');
   return lines.join('\n');
 }
 
@@ -829,6 +964,8 @@ function renderCart() {
   document.querySelectorAll('input[name="deliveryMethod"]').forEach((r) => {
     r.checked = r.value === state.deliveryMethod;
   });
+  if (dom.cartCustomerName) dom.cartCustomerName.value = state.customerName;
+  if (dom.cartDeliveryZone) dom.cartDeliveryZone.value = state.deliveryZone;
 }
 
 function toggleDrawer(open) {
@@ -859,6 +996,7 @@ function handleEventQuote(e) {
   const date = $('event-date').value.trim();
   const city = $('event-city').value.trim();
   const name = $('event-name').value.trim();
+  const notes = (dom.eventNotes?.value || '').trim();
 
   if (!date || !city || !name) {
     dom.eventError.textContent = 'Completa fecha aproximada, ciudad/empresa y tu nombre para armar la cotización.';
@@ -867,18 +1005,35 @@ function handleEventQuote(e) {
   }
 
   dom.eventError.hidden = true;
-  const url = waUrl([
-    `Hola *${STORE.name}* (${STORE.contactName}), solicito cotización de evento / espectáculo a medida:`,
-    `• *Servicio / Montaje:* ${type}`,
+  const lines = [
+    `Hola *${STORE.name}*, solicito cotización de evento o espectáculo a medida:`,
+    `• *Servicio / Paquete:* ${type}`,
     `• *Fecha aproximada:* ${date}`,
     `• *Ciudad o Empresa:* ${city}`,
     `• *Contacto:* ${name}`
-  ].join('\n'));
+  ];
+  if (notes) lines.push(`• *Espacio / Detalles:* ${notes}`);
 
+  const url = waUrl(lines.join('\n'));
   dom.eventWaLink.href = url;
   dom.eventResult.hidden = false;
   announce('Cotización de evento lista para enviar por WhatsApp');
   window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+function bindPackageButtons() {
+  document.querySelectorAll('[data-select-package]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const pkg = btn.dataset.selectPackage;
+      if (!dom.eventType || !pkg) return;
+      dom.eventType.value = pkg;
+      dom.eventType.classList.add('is-prefilled');
+      setTimeout(() => dom.eventType.classList.remove('is-prefilled'), 1600);
+      $('cotizar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => $('event-date')?.focus({ preventScroll: true }), 420);
+      announce(`Paquete seleccionado: ${pkg}`);
+    });
+  });
 }
 
 /* ==========================================================================
@@ -1084,6 +1239,14 @@ function bindEvents() {
     setStore(CUSTOMER_KEY, state.customerName);
     syncCartSummary();
   });
+
+  dom.cartDeliveryZone?.addEventListener('input', (e) => {
+    state.deliveryZone = e.target.value;
+    setStore(ZONE_KEY, state.deliveryZone);
+    syncCartSummary();
+  });
+
+  bindPackageButtons();
 
   dom.openCartBtn?.addEventListener('click', () => toggleDrawer(true));
   dom.mobileCartBar?.addEventListener('click', () => toggleDrawer(true));

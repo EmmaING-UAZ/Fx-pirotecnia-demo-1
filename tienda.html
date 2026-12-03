@@ -73,6 +73,7 @@
         <nav class="header-nav" aria-label="Secciones principales">
           <a href="./index.html#historia">Historia</a>
           <a href="./index.html#servicios">Servicios</a>
+          <a href="./index.html#paquetes">Paquetes</a>
           <a href="./index.html#jugueteria">Juguetería</a>
           <a href="./index.html#cotizar">Cotizar</a>
         </nav>
@@ -145,6 +146,7 @@
       <a href="./index.html" data-mobile-link>← Volver al Inicio</a>
       <a href="./index.html#historia" data-mobile-link>Nuestra Historia</a>
       <a href="./index.html#servicios" data-mobile-link>Servicios y Castillos</a>
+      <a href="./index.html#paquetes" data-mobile-link>Paquetes Sociales</a>
       <a href="./index.html#cotizar" data-mobile-link>Cotizar Evento</a>
     </nav>
     <div class="mobile-nav-socials">
@@ -168,7 +170,7 @@
         <span class="eyebrow">TIENDA EN LÍNEA · FX PIROTECNIA</span>
         <h1 id="store-title" class="store-hero-title">Catálogo Completo y Pedidos por WhatsApp</h1>
         <p class="section-lead">
-          Elige la cantidad de piezas en cada producto, edita tu carrito y manda tu pedido directo a Ángel (55 7924 3593).
+          Elige la cantidad de piezas o presentación en cada producto, edita tu carrito y manda tu pedido directo a FX Pirotecnia (55 7924 3593).
         </p>
       </div>
     </section>
@@ -182,6 +184,7 @@
           <button type="button" class="filter-pill" data-category="Trueno" role="tab" aria-selected="false">Trueno</button>
           <button type="button" class="filter-pill" data-category="Crisantemos" role="tab" aria-selected="false">Crisantemos</button>
           <button type="button" class="filter-pill" data-category="Baterías" role="tab" aria-selected="false">Baterías</button>
+          <button type="button" class="filter-pill" data-category="Candelas" role="tab" aria-selected="false">Candelas</button>
           <button type="button" class="filter-pill" data-category="Profesional 3&quot;–8&quot;" role="tab" aria-selected="false">Profesional 3"–8"</button>
         </div>
 
@@ -209,9 +212,39 @@
         <div id="product-grid" class="product-grid"></div>
 
         <div id="catalog-empty" class="empty-state" hidden>
-          <p>No encontramos productos con esa búsqueda o categoría.</p>
-          <button type="button" id="reset-filters-btn" class="btn btn-secondary">Ver todo el catálogo</button>
+          <p>No encontramos productos con esa búsqueda o categoría. Si lo conoces con otro nombre, escríbenos directo.</p>
+          <div class="empty-state-actions">
+            <a
+              id="empty-inquiry-wa"
+              href="https://wa.me/525579243593"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Contáctanos y conseguimos lo que buscas →
+            </a>
+            <button type="button" id="reset-filters-btn" class="btn btn-secondary">Ver todo el catálogo</button>
+          </div>
         </div>
+
+        <aside class="custom-inquiry-banner" aria-label="Búsqueda personalizada por WhatsApp">
+          <div class="custom-inquiry-copy">
+            <span class="eyebrow">ATENCIÓN PERSONALIZADA</span>
+            <h3>¿Buscas un artículo en especial o lo conoces con otro nombre?</h3>
+            <p>
+              Muchos artículos cambian de nombre según la zona o fabricante. Si no lo ves en el catálogo, escríbenos y te ayudamos a conseguirlo y cotizarlo.
+            </p>
+          </div>
+          <a
+            id="catalog-inquiry-wa"
+            href="https://wa.me/525579243593"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            Contáctanos y conseguimos lo que buscas →
+          </a>
+        </aside>
       </div>
     </section>
   </main>
@@ -226,8 +259,9 @@
           <strong>FX Pirotecnia</strong>
         </div>
         <p class="muted">
-          Pedidos directos con Ángel · WhatsApp
+          Pedidos directos · WhatsApp FX Pirotecnia
           <a href="https://wa.me/525579243593" target="_blank" rel="noopener noreferrer" class="footer-wa-link">55 7924 3593</a>
+          · fxpirotecnia.online
         </p>
       </div>
 
@@ -235,6 +269,7 @@
         <a href="./index.html">Inicio</a>
         <a href="./index.html#historia">Historia</a>
         <a href="./index.html#servicios">Servicios</a>
+        <a href="./index.html#paquetes">Paquetes</a>
         <a href="./index.html#cotizar">Cotizar Evento</a>
       </nav>
 
@@ -311,6 +346,7 @@
     <div id="cart-drawer-footer" class="cart-drawer-footer" hidden>
       <fieldset class="delivery-selector">
         <legend>Modalidad de entrega</legend>
+        <p class="delivery-hint">Sin tienda física: coordinamos entrega en punto acordado o envío por WhatsApp.</p>
         <div class="delivery-options">
           <label class="delivery-pill">
             <input type="radio" name="deliveryMethod" value="Punto a convenir" checked />
@@ -323,9 +359,15 @@
         </div>
       </fieldset>
 
-      <div class="cart-customer-field">
-        <label for="cart-customer-name">Tu nombre (opcional)</label>
-        <input type="text" id="cart-customer-name" placeholder="Ej. Carlos" autocomplete="name" />
+      <div class="cart-meta-fields">
+        <div class="cart-customer-field">
+          <label for="cart-customer-name">Tu nombre (opcional)</label>
+          <input type="text" id="cart-customer-name" placeholder="Ej. Carlos" autocomplete="name" />
+        </div>
+        <div class="cart-customer-field">
+          <label for="cart-delivery-zone">Zona / ciudad (opcional)</label>
+          <input type="text" id="cart-delivery-zone" placeholder="Ej. Zumpango / CDMX" autocomplete="address-level2" />
+        </div>
       </div>
 
       <div class="cart-total-row">
