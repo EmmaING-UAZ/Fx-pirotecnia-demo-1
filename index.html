@@ -6,74 +6,143 @@
   <meta name="theme-color" content="#09090B" />
   <link rel="icon" type="image/png" href="./img/Logo-fx.png" />
 
-  <title>Fx Pirotecnia | Catálogo de Pirotecnia y Pedidos por WhatsApp</title>
+  <title>FX Pirotecnia | Castillos, Minicastillos, Piromusicales y Tienda en Línea</title>
   <meta
     name="description"
-    content="Fx Pirotecnia — Catálogo en línea con carrito de compras y pedidos directos por WhatsApp. Chispitas, trueno, crisantemos y baterías."
+    content="FX Pirotecnia — Diseño pirotécnico a medida: minicastillos a escala, castillos tradicionales, piromusicales, bombas profesionales de 3 a 8 pulgadas y juguetería comercial con pedidos por WhatsApp."
   />
+  <link rel="canonical" href="https://fxpirotecnia.online/" />
 
-  <!-- Open Graph / Redes Sociales -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_MX" />
-  <meta property="og:site_name" content="Fx Pirotecnia" />
-  <meta property="og:title" content="Fx Pirotecnia | Catálogo de Pirotecnia" />
+  <meta property="og:site_name" content="FX Pirotecnia" />
+  <meta property="og:title" content="FX Pirotecnia | Espectáculos a Medida y Tienda en Línea" />
   <meta
     property="og:description"
-    content="Elige tus productos, arma tu carrito con total automático y envía tu pedido directo por WhatsApp."
+    content="Minicastillos a escala, castillos, piromusicales y catálogo comercial con carrito directo a WhatsApp."
   />
-  <meta property="og:image" content="./img/og-cover.svg" />
+  <meta property="og:url" content="https://fxpirotecnia.online/" />
+  <meta property="og:image" content="https://fxpirotecnia.online/img/og-cover.svg" />
 
-  <!-- Tipografía Google Fonts (font-display: swap) -->
+  <!-- Tipografía Google Fonts (carga no bloqueante) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
   />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
 
-  <!-- Datos Estructurados Schema.org -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Store",
-    "name": "Fx Pirotecnia",
-    "description": "Catálogo de pirotecnia con pedidos directos por WhatsApp.",
-    "image": "./img/og-cover.svg",
+    "name": "FX Pirotecnia",
+    "description": "Diseño pirotécnico a medida: minicastillos, castillos, piromusicales y juguetería comercial.",
+    "url": "https://fxpirotecnia.online/",
+    "image": "https://fxpirotecnia.online/img/og-cover.svg",
     "telephone": "+52 55 7924 3593",
     "priceRange": "$$"
   }
   </script>
 
   <link rel="stylesheet" href="./style.css" />
-  <script src="./script.js" defer></script>
+  <script src="./app.js" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#catalogo">Ir directo al catálogo</a>
-
+<body data-page="landing">
+  <a class="skip-link" href="#historia">Ir al contenido principal</a>
   <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <!-- =========================================================================
-       1. HEADER STICKY CON BUSCADOR Y CARRITO
+       1. NAVBAR TRANSPARENTE CON LOGO CIRCULAR CENTRADO
        ========================================================================= -->
-  <header class="site-header" id="top">
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Fx Pirotecnia — Inicio">
-        <span class="brand-mark">
-          <img src="./img/Logo-fx.png" alt="Logo Fx Pirotecnia" class="brand-logo" width="38" height="38" />
+      <div class="header-left">
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="mobile-menu-btn"
+          aria-label="Abrir menú"
+          aria-controls="mobile-nav-drawer"
+          aria-expanded="false"
+        >
+          <svg class="menu-dots-svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle class="dot-ring" cx="12" cy="4.2" r="1.55" />
+            <circle class="dot-ring" cx="17.5" cy="6.5" r="1.55" />
+            <circle class="dot-ring" cx="19.8" cy="12" r="1.55" />
+            <circle class="dot-ring" cx="17.5" cy="17.5" r="1.55" />
+            <circle class="dot-ring" cx="12" cy="19.8" r="1.55" />
+            <circle class="dot-ring" cx="6.5" cy="17.5" r="1.55" />
+            <circle class="dot-ring" cx="4.2" cy="12" r="1.55" />
+            <circle class="dot-ring" cx="6.5" cy="6.5" r="1.55" />
+            <circle class="dot-core" cx="12" cy="12" r="2.1" />
+          </svg>
+          <svg class="menu-close-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span class="menu-firework" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i>
+          </span>
+        </button>
+
+        <nav class="header-nav" aria-label="Secciones de la página">
+          <a href="#historia">Historia</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#jugueteria">Juguetería</a>
+          <a href="#cotizar">Cotizar</a>
+        </nav>
+
+        <div class="header-socials" aria-label="Redes sociales de FX Pirotecnia">
+          <a
+            href="#contacto"
+            class="social-icon-link"
+            data-social="tiktok"
+            aria-label="TikTok de FX Pirotecnia"
+            title="TikTok"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.34 0 .66.06.96.16V9.03a6.33 6.33 0 0 0-.96-.08A6.34 6.34 0 0 0 3 15.29 6.34 6.34 0 0 0 9.34 21.6a6.34 6.34 0 0 0 6.34-6.34V8.76a8.28 8.28 0 0 0 4.85 1.56V6.87a4.82 4.82 0 0 1-.94-.18Z"/>
+            </svg>
+          </a>
+          <a
+            href="#contacto"
+            class="social-icon-link"
+            data-social="facebook"
+            aria-label="Facebook de FX Pirotecnia"
+            title="Facebook"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.87.24-1.46 1.5-1.46h1.6V4.95c-.28-.04-1.23-.12-2.34-.12-2.31 0-3.89 1.41-3.89 4v2.17H7.7v3h2.67v8h3.13Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <a class="brand-center" href="./index.html" aria-label="FX Pirotecnia — Inicio">
+        <span class="brand-circle">
+          <img src="./img/logo-fx.webp" alt="Logo FX Pirotecnia" width="44" height="44" decoding="async" />
         </span>
-        <span class="brand-name" data-store-name>Fx Pirotecnia</span>
       </a>
 
-      <nav class="header-nav" aria-label="Navegación principal">
-        <a href="#catalogo">Catálogo</a>
-        <a href="#seguridad">Seguridad</a>
-        <a href="#ubicacion">Pedidos WhatsApp</a>
-      </nav>
+      <div class="header-right">
+        <a href="./tienda.html" class="store-nav-link">
+          <span class="store-link-text-short">Tienda</span>
+          <span class="store-link-text-full">Tienda en línea</span>
+        </a>
 
-      <div class="header-actions">
-        <div class="header-search-wrap">
-          <label for="header-search" class="sr-only">Buscar pirotecnia</label>
-          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <form id="header-search-form" class="header-search-form" role="search">
+          <label for="header-search" class="sr-only">Buscar producto</label>
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
             <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
@@ -81,10 +150,10 @@
             type="search"
             id="header-search"
             class="search-input"
-            placeholder="Buscar producto o calibre..."
+            placeholder="Buscar producto..."
             autocomplete="off"
           />
-        </div>
+        </form>
 
         <button
           type="button"
@@ -94,7 +163,7 @@
           aria-controls="cart-drawer"
           aria-expanded="false"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M6 6H21L19.5 14.5H8L6 6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
             <path d="M6 6L5 3H2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             <circle cx="9.5" cy="19" r="1.5" fill="currentColor"/>
@@ -107,131 +176,264 @@
     </div>
   </header>
 
+  <!-- Menú móvil desplegable -->
+  <div id="mobile-nav-drawer" class="mobile-nav-drawer" hidden>
+    <form id="mobile-search-form" class="mobile-nav-search" role="search">
+      <label for="mobile-search" class="sr-only">Buscar producto en tienda</label>
+      <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+        <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input type="search" id="mobile-search" class="search-input" placeholder="Buscar producto en tienda..." autocomplete="off" />
+    </form>
+
+    <nav class="mobile-nav-links" aria-label="Navegación móvil">
+      <a href="#historia" data-mobile-link>Nuestra Historia</a>
+      <a href="#servicios" data-mobile-link>Servicios y Castillos</a>
+      <a href="#cotizar" data-mobile-link>Cotizar Evento</a>
+      <a href="#jugueteria" data-mobile-link>Apartado de Juguetería</a>
+      <a href="./tienda.html">Ir a Tienda en Línea →</a>
+    </nav>
+
+    <div class="mobile-nav-socials">
+      <span>Síguenos:</span>
+      <a href="#contacto" class="social-icon-link" data-social="tiktok" aria-label="TikTok">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.34 0 .66.06.96.16V9.03a6.33 6.33 0 0 0-.96-.08A6.34 6.34 0 0 0 3 15.29 6.34 6.34 0 0 0 9.34 21.6a6.34 6.34 0 0 0 6.34-6.34V8.76a8.28 8.28 0 0 0 4.85 1.56V6.87a4.82 4.82 0 0 1-.94-.18Z"/>
+        </svg>
+      </a>
+      <a href="#contacto" class="social-icon-link" data-social="facebook" aria-label="Facebook">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.87.24-1.46 1.5-1.46h1.6V4.95c-.28-.04-1.23-.12-2.34-.12-2.31 0-3.89 1.41-3.89 4v2.17H7.7v3h2.67v8h3.13Z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
   <main>
     <!-- =========================================================================
-         2. HERO COMPACTO (FX PIROTECNIA)
+         2. HERO CON PLACEHOLDER DE NEGOCIO + MENCIÓN DISCRETA DE COLABORADORES
          ========================================================================= -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-glow" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <div class="hero-meta">
-          <span class="pill-badge">FX PIROTECNIA · CATÁLOGO OFICIAL</span>
-          <span class="hero-rating">
-            Atención directa por WhatsApp: <strong>55 7924 3593</strong>
-          </span>
+      <div class="hero-sparks" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div>
+          <h1 id="hero-title" class="hero-title">FX PIROTECNIA</h1>
+
+          <!-- Mención discreta debajo del título (renderizada desde COLLABORATORS en app.js) -->
+          <div class="collab-mention" aria-label="Empresas colaboradoras">
+            <span class="collab-label">En colaboración con</span>
+            <div id="collab-list" class="collab-list"></div>
+          </div>
+
+          <p class="hero-subtitle">
+            Diseño pirotécnico a medida: desde <strong>minicastillos a escala</strong> hasta castillos tradicionales,
+            <strong>piromusicales</strong>, bombas profesionales y juguetería comercial.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#cotizar" class="btn btn-primary">Cotizar Evento o Castillo</a>
+            <a href="./tienda.html" class="btn btn-secondary">Ir a Tienda en Línea</a>
+          </div>
         </div>
 
-        <h1 id="hero-title" class="hero-title">Pirotecnia de alto impacto, directo a tu WhatsApp</h1>
-        <p class="hero-subtitle">
-          Explora los productos disponibles de <strong>Fx Pirotecnia</strong>, agrégalos a tu carrito con suma automática y envía tu lista en un clic.
-        </p>
-
-        <div class="hero-cta">
-          <a href="#catalogo" class="btn btn-primary">Explorar Catálogo</a>
-          <a
-            href="https://wa.me/525579243593?text=Hola%20Fx%20Pirotecnia%2C%20me%20interesa%20cotizar%20productos."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-secondary"
-          >
-            WhatsApp Directo
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         3. BARRA DE FILTROS STICKY + BUSCADOR SINCRONIZADO
-         ========================================================================= -->
-    <div class="filter-bar" id="filter-bar" role="region" aria-label="Filtros del catálogo">
-      <div class="container filter-bar-inner">
-        <div class="category-pills" id="category-pills" role="tablist" aria-label="Categorías de pirotecnia">
-          <button type="button" class="filter-pill is-active" data-category="Todos" role="tab" aria-selected="true">
-            Todos
-          </button>
-          <button type="button" class="filter-pill" data-category="Infantil y Cracker" role="tab" aria-selected="false">
-            Infantil y Cracker
-          </button>
-          <button type="button" class="filter-pill" data-category="Trueno" role="tab" aria-selected="false">
-            Trueno
-          </button>
-          <button type="button" class="filter-pill" data-category="Crisantemos" role="tab" aria-selected="false">
-            Crisantemos
-          </button>
-          <button type="button" class="filter-pill" data-category="Baterías" role="tab" aria-selected="false">
-            Baterías
-          </button>
-        </div>
-
-        <div class="filter-search-wrap">
-          <label for="catalog-search" class="sr-only">Filtrar catálogo por nombre</label>
-          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
-            <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <input
-            type="search"
-            id="catalog-search"
-            class="search-input"
-            placeholder="Buscar en catálogo..."
-            autocomplete="off"
+        <div class="hero-visual-frame">
+          <img
+            src="./img/hero-placeholder.svg"
+            alt="Espacio visual principal de FX Pirotecnia"
+            width="960"
+            height="640"
+            fetchpriority="high"
+            decoding="sync"
           />
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- =========================================================================
-         4. GRID DE PRODUCTOS (RENDERIZADO DESDE `PRODUCTS` EN script.js)
+         3. NUESTRA HISTORIA (BASADA EN LOS AUDIOS DE ÁNGEL)
          ========================================================================= -->
-    <section id="catalogo" class="section catalog-section" aria-labelledby="catalogo-title">
+    <section id="historia" class="section" aria-labelledby="historia-title">
+      <div class="container story-layout">
+        <div class="story-copy">
+          <div>
+            <span class="eyebrow">NUESTRA HISTORIA</span>
+            <h2 id="historia-title" class="section-title">De minicastillos a escala a grandes espectáculos</h2>
+          </div>
+
+          <p>
+            <strong>FX Pirotecnia</strong> nació buscando lo que no existía en el mercado: luces pequeñas,
+            vueltas, silbatos y chisperos fabricados a tamaño maqueta para dar vida a
+            <strong>minicastillos en miniatura</strong>.
+          </p>
+          <p>
+            Con el tiempo llevamos ese mismo cuidado por el detalle hacia la pirotecnia profesional —desde
+            cohetoncitos y bombas de 2", 3", 4", 6" y 8"— hasta integrarnos con cuadrillas expertas de
+            <strong>Zumpango</strong> que aportan estructuras, ruedas y equipamiento de gran formato.
+          </p>
+          <p>
+            Más que vender paquetes rígidos, escuchamos lo que cada cliente o empresa imagina para diseñar
+            piezas y montajes <strong>100% a la medida de tu evento</strong>.
+          </p>
+
+          <div class="story-highlights">
+            <span class="story-pill">Minicastillos a escala</span>
+            <span class="story-pill">Equipo en Zumpango</span>
+            <span class="story-pill">Diseños a medida</span>
+          </div>
+        </div>
+
+        <div class="story-media-frame">
+          <img
+            src="./img/historia-placeholder.svg"
+            alt="Historia y taller de FX Pirotecnia"
+            width="800"
+            height="600"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. SERVICIOS PERSONALIZADOS + COTIZADOR DE EVENTO / CASTILLO
+         ========================================================================= -->
+    <section id="servicios" class="section services-section" aria-labelledby="servicios-title">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">CATÁLOGO DISPONIBLE</span>
-            <h2 id="catalogo-title" class="section-title">Productos Fx Pirotecnia</h2>
+            <span class="eyebrow">SERVICIOS PERSONALIZADOS</span>
+            <h2 id="servicios-title" class="section-title">Castillos, Minicastillos y Piromusicales</h2>
+            <p class="section-lead">
+              Cada proyecto se planea según el espacio, el público y la idea exacta que quieras presentar.
+            </p>
           </div>
-          <p id="catalog-count" class="catalog-count" aria-live="polite"></p>
         </div>
 
-        <div id="product-grid" class="product-grid">
-          <!-- Tarjetas inyectadas dinámicamente por script.js -->
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L15 8H9L12 3ZM7 8H17V21H7V8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <h3>Minicastillos a Escala</h3>
+            <p>Piezas en miniatura fabricadas a detalle con luces, vueltas, silbatos y chisperos tamaño maqueta.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2V7M12 17V22M2 12H7M17 12H22M5 5L8.5 8.5M15.5 15.5L19 19M19 5L15.5 8.5M8.5 15.5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3>Castillos Tradicionales</h3>
+            <p>Estructuras artesanales, portadas y ruedas luminosas realizadas junto a nuestro equipo en Zumpango.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M9 18V5L21 3V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="2"/>
+                <circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </span>
+            <h3>Piromusicales a Medida</h3>
+            <p>Montajes sincronizados para marcas, eventos corporativos, fiestas patronales, bodas y XV años.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+              </svg>
+            </span>
+            <h3>Línea Profesional (3" a 8")</h3>
+            <p>Cohetones de luz, trueno y petardo, además de bombas crisantemo profesionales en calibres 3", 4", 6" y 8".</p>
+          </article>
         </div>
 
-        <div id="catalog-empty" class="empty-state" hidden>
-          <p>No encontramos productos con esa búsqueda o categoría.</p>
-          <button type="button" id="reset-filters-btn" class="btn btn-secondary">Ver todo el catálogo</button>
+        <!-- Apartado Cotizar Evento o Castillo -->
+        <div id="cotizar" class="quote-panel">
+          <div class="quote-panel-head">
+            <span class="eyebrow">COTIZA TU MONTAJE</span>
+            <h3>Cotizador Rápido de Eventos y Castillos</h3>
+            <p>Cuéntanos qué tienes en mente y te respondemos directo por WhatsApp con Ángel.</p>
+          </div>
+
+          <form id="event-quote-form" class="quote-form-grid" novalidate>
+            <div class="form-field">
+              <label for="event-type">Servicio o montaje</label>
+              <select id="event-type" name="eventType" required>
+                <option value="Castillo Tradicional (Zumpango)">Castillo Tradicional (Zumpango)</option>
+                <option value="Piromusical a Medida">Piromusical a Medida</option>
+                <option value="Minicastillo a Escala">Minicastillo a Escala</option>
+                <option value="Show con Bombas Profesionales (3&quot; a 8&quot;)">Show con Bombas (3" a 8")</option>
+                <option value="Evento Corporativo / Boda / XV Años">Evento Corporativo / Boda / XV</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="event-date">Fecha aproximada</label>
+              <input type="date" id="event-date" name="eventDate" required />
+            </div>
+
+            <div class="form-field">
+              <label for="event-city">Ciudad o Empresa</label>
+              <input type="text" id="event-city" name="eventCity" placeholder="Ej. Zumpango / CDMX" required />
+            </div>
+
+            <div class="form-field">
+              <label for="event-name">Tu nombre</label>
+              <input type="text" id="event-name" name="eventName" placeholder="Ej. Carlos" required />
+            </div>
+
+            <div class="quote-submit-wrap">
+              <button type="submit" class="btn btn-primary btn-full">Cotizar Evento o Castillo →</button>
+            </div>
+          </form>
+
+          <p id="event-form-error" class="form-error" role="alert" hidden></p>
+
+          <div id="event-quote-result" class="quote-result" hidden>
+            <p>Cotización lista para enviar por WhatsApp:</p>
+            <a id="event-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Abrir WhatsApp con mi cotización →
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================================
-         5. PAQUETES ARMADOS (.optional — oculto mientras no se definan combos)
+         5. APARTADO DE JUGUETERÍA (AVANCE + ENLACE A TIENDA EN LÍNEA)
          ========================================================================= -->
-    <section id="paquetes" class="section optional combos-section" hidden aria-labelledby="paquetes-title">
+    <section id="jugueteria" class="section" aria-labelledby="jugueteria-title">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">AHORRA EN GRUPO</span>
-            <h2 id="paquetes-title" class="section-title">Paquetes Armados</h2>
+            <span class="eyebrow">JUGUETERÍA TRADICIONAL MEXICANA</span>
+            <h2 id="jugueteria-title" class="section-title">Apartado de Juguetería</h2>
+            <p class="section-lead">
+              Lo más pedido en juguetería comercial, trueno, crisantemos y baterías. Agrega piezas directo o explora el catálogo completo.
+            </p>
           </div>
+          <a href="./tienda.html" class="btn btn-outline-pink">Ver Tienda en Línea →</a>
         </div>
-        <div id="combos-grid" class="combos-grid"></div>
+
+        <div id="landing-product-grid" class="product-grid">
+          <!-- 4 tarjetas destacadas inyectadas por app.js -->
+        </div>
       </div>
     </section>
 
     <!-- =========================================================================
-         6. CASTILLOS Y EVENTOS (.optional — oculto por defecto en esta demo)
+         6. SEGURIDAD Y CONTACTO DIRECTO
          ========================================================================= -->
-    <section id="eventos" class="section optional events-section" hidden aria-labelledby="eventos-title">
-      <div class="container">
-        <h2 id="eventos-title" class="section-title">Eventos Especiales</h2>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         7. SEGURIDAD Y USO RESPONSABLE
-         ========================================================================= -->
-    <section id="seguridad" class="section safety-section" aria-labelledby="seguridad-title">
+    <section id="seguridad" class="section" aria-labelledby="seguridad-title">
       <div class="container">
         <div class="safety-banner">
           <div class="safety-intro">
@@ -259,114 +461,56 @@
         </div>
       </div>
     </section>
-
-    <!-- =========================================================================
-         8. CONTACTO DIRECTO Y CÓMO PEDIR
-         ========================================================================= -->
-    <section id="ubicacion" class="section location-section" aria-labelledby="ubicacion-title">
-      <div class="container">
-        <div class="location-layout">
-          <div class="location-card">
-            <span class="eyebrow">ATENCIÓN DIRECTA</span>
-            <h2 id="ubicacion-title" class="section-title">Confirma tu pedido por WhatsApp</h2>
-
-            <dl class="contact-list">
-              <div>
-                <dt>Negocio</dt>
-                <dd data-store-name>Fx Pirotecnia</dd>
-              </div>
-              <div>
-                <dt>Contacto</dt>
-                <dd>Ángel</dd>
-              </div>
-              <div>
-                <dt>WhatsApp para pedidos</dt>
-                <dd>
-                  <a href="tel:+525579243593" class="inline-link">55 7924 3593</a>
-                </dd>
-              </div>
-              <div>
-                <dt>Entrega</dt>
-                <dd>Punto a convenir o envío a cotizar al confirmar tu pedido</dd>
-              </div>
-            </dl>
-
-            <div class="location-actions">
-              <a
-                href="https://wa.me/525579243593?text=Hola%20Fx%20Pirotecnia%2C%20quiero%20hacer%20una%20consulta."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary"
-              >
-                Escribir por WhatsApp →
-              </a>
-            </div>
-          </div>
-
-          <div class="steps-card">
-            <div>
-              <span class="eyebrow">COMPRA EN 3 PASOS</span>
-              <h3 class="card-heading">¿Cómo funciona tu carrito?</h3>
-            </div>
-            <ol class="steps-list">
-              <li>
-                <span class="step-num">1</span>
-                <div>
-                  <strong>Elige tus piezas</strong>
-                  <span>Selecciona la cantidad en el contador de cada producto y pulsa "+ Agregar".</span>
-                </div>
-              </li>
-              <li>
-                <span class="step-num">2</span>
-                <div>
-                  <strong>Edita en el carrito</strong>
-                  <span>Usa los botones − / + o escribe directamente el número de piezas para ajustar tu total.</span>
-                </div>
-              </li>
-              <li>
-                <span class="step-num">3</span>
-                <div>
-                  <strong>Envía a WhatsApp</strong>
-                  <span>Se genera el mensaje completo con tu lista y total directo al 55 7924 3593.</span>
-                </div>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- =========================================================================
        FOOTER
        ========================================================================= -->
-  <footer class="site-footer">
+  <footer id="contacto" class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
         <div class="footer-brand-row">
-          <span class="brand-mark brand-mark--sm" aria-hidden="true">
-            <img src="./img/Logo-fx.png" alt="" class="brand-logo" width="28" height="28" />
+          <span class="brand-mark--sm" aria-hidden="true">
+            <img src="./img/logo-fx.webp" alt="" width="28" height="28" loading="lazy" decoding="async" />
           </span>
-          <strong data-store-name>Fx Pirotecnia</strong>
+          <strong>FX Pirotecnia</strong>
         </div>
-        <p class="muted">Catálogo web con carrito y pedidos directos por WhatsApp · 55 7924 3593</p>
+        <p class="muted">
+          Atención directa con Ángel · WhatsApp
+          <a href="https://wa.me/525579243593" target="_blank" rel="noopener noreferrer" class="footer-wa-link">55 7924 3593</a>
+          · fxpirotecnia.online
+        </p>
       </div>
 
       <nav class="footer-links" aria-label="Enlaces rápidos">
-        <a href="#catalogo">Catálogo</a>
-        <a href="#seguridad">Seguridad</a>
-        <a href="#ubicacion">Pedidos WhatsApp</a>
+        <a href="#historia">Historia</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#cotizar">Cotizar</a>
+        <a href="./tienda.html">Tienda en línea</a>
       </nav>
 
+      <div class="footer-socials" aria-label="Redes sociales de FX Pirotecnia">
+        <a href="#contacto" class="footer-social-pill" data-social="tiktok" aria-label="TikTok de FX Pirotecnia">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.34 0 .66.06.96.16V9.03a6.33 6.33 0 0 0-.96-.08A6.34 6.34 0 0 0 3 15.29 6.34 6.34 0 0 0 9.34 21.6a6.34 6.34 0 0 0 6.34-6.34V8.76a8.28 8.28 0 0 0 4.85 1.56V6.87a4.82 4.82 0 0 1-.94-.18Z"/>
+          </svg>
+          <span>TikTok</span>
+        </a>
+        <a href="#contacto" class="footer-social-pill" data-social="facebook" aria-label="Facebook de FX Pirotecnia">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.87.24-1.46 1.5-1.46h1.6V4.95c-.28-.04-1.23-.12-2.34-.12-2.31 0-3.89 1.41-3.89 4v2.17H7.7v3h2.67v8h3.13Z"/>
+          </svg>
+          <span>Facebook</span>
+        </a>
+      </div>
+
       <p class="footer-copy muted">
-        © <span id="current-year"></span> <span data-store-name>Fx Pirotecnia</span>. Venta sujeta a disponibilidad y normativa local vigente.
+        © <span id="current-year"></span> FX Pirotecnia. Venta sujeta a disponibilidad y normativa local vigente.
       </p>
     </div>
   </footer>
 
-  <!-- =========================================================================
-       BARRA FLOTANTE MÓVIL DEL CARRITO (SE MUESTRA SOLO CON ÍTEMS EN MÓVIL)
-       ========================================================================= -->
+  <!-- Barra flotante móvil del carrito -->
   <button
     type="button"
     id="mobile-cart-bar"
@@ -378,9 +522,7 @@
     <span aria-hidden="true">→</span>
   </button>
 
-  <!-- =========================================================================
-       CARRITO LATERAL (SLIDE-OVER DRAWER)
-       ========================================================================= -->
+  <!-- Carrito Lateral Compartido -->
   <div id="cart-overlay" class="cart-overlay" hidden></div>
 
   <aside
@@ -395,7 +537,7 @@
     <div class="cart-drawer-header">
       <div>
         <h2 id="cart-title" class="cart-title">Tu Pedido</h2>
-        <p class="cart-subtitle muted" id="cart-drawer-count">0 artículos</p>
+        <p class="cart-subtitle muted" id="cart-drawer-count">0 piezas</p>
       </div>
       <div class="cart-header-actions">
         <button type="button" id="clear-cart-btn" class="text-btn" hidden>Vaciar</button>
@@ -410,13 +552,11 @@
     <div class="cart-drawer-body">
       <div id="cart-empty" class="cart-empty">
         <p>Tu carrito está vacío.</p>
-        <p class="muted">Agrega productos del catálogo para calcular tu total y enviarlo por WhatsApp.</p>
-        <a href="#catalogo" id="cart-browse-link" class="btn btn-secondary">Explorar catálogo</a>
+        <p class="muted">Agrega productos de la tienda para calcular tu total y enviarlo por WhatsApp.</p>
+        <a href="./tienda.html" id="cart-browse-link" class="btn btn-secondary">Ir a Tienda en Línea</a>
       </div>
 
-      <ul id="cart-items-list" class="cart-items-list">
-        <!-- Ítems del carrito renderizados por script.js -->
-      </ul>
+      <ul id="cart-items-list" class="cart-items-list"></ul>
     </div>
 
     <div id="cart-drawer-footer" class="cart-drawer-footer" hidden>
