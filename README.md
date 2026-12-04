@@ -5,8 +5,8 @@ Sitio web y tienda en línea en producción para **FX Pirotecnia** (`produccion/
 ## Funcionalidades actuales
 
 - **Paquetes Sociales (`index.html#paquetes`):** 3 niveles detallados (*Esencial Bajo Impacto*, *Evento Intermedio con Castillo/Portada* y *Gran Espectáculo con Piromusical*) con duración aproximada, espacio libre requerido, público recomendado, guía de contratación y botón que precarga el cotizador `#cotizar`.
-- **Tienda en línea (`tienda.html`, 36 productos):**
-  - `Juguetería Comercial` (16), `Trueno` (3), `Crisantemos` (5), `Baterías` (2), `Candelas` (4) y `Profesional 3"–8"` (6).
+- **Tienda en línea (`tienda.html`, 34 productos):**
+  - `Juguetería Comercial` (16), `Trueno` (3), `Crisantemos` (5), `Baterías` (2), `Candelas` (2) y `Profesional 3"–8"` (6).
   - Selector `Docena (12)` / `Gruesa (144)` en cohetones con precios confirmados.
   - Banner y botón directo **"Contáctanos y conseguimos lo que buscas →"** para artículos no listados o conocidos con otro nombre (precarga lo buscado al WhatsApp).
 - **Carrito dedicado y Envíos nacionales (`carrito.html`):**

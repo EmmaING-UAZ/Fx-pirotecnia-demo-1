@@ -9,8 +9,9 @@ const STORE = {
   phoneDisplay: '55 7924 3593',
   currency: 'MXN',
   socials: {
-    tiktok: '',   // Pegar aquí URL de TikTok cuando esté lista
-    facebook: 'https://www.facebook.com/share/1JHCozwbxh/?mibextid=wwXIfr'
+    tiktok: 'https://www.tiktok.com/@angel.efx',
+    facebook: 'https://www.facebook.com/share/1JHCozwbxh/?mibextid=wwXIfr',
+    youtube: 'https://youtube.com/@fx_pirotecnia?si=AsshJ5yBeE201sKU'
   }
 };
 
@@ -465,45 +466,15 @@ const PRODUCTS = [
     featuredLanding: false
   },
   {
-    id: 'fx-candela-10',
-    name: 'Candela romana 10 tiros',
-    category: 'Candelas',
-    badge: 'Imagen de referencia',
-    shots: '10 perlas de color',
-    pricePiece: 0,
-    unitLabel: 'Precio por confirmar',
-    image: './img/candela-romana-8-tiros.webp',
-    alt: 'Candela romana de 10 tiros — Imagen de referencia',
-    inStock: true,
-    isTempImage: false,
-    naturalPhoto: true,
-    featuredLanding: false
-  },
-  {
-    id: 'fx-candela-20',
-    name: 'Candela romana 20 tiros',
-    category: 'Candelas',
-    badge: 'Imagen de referencia',
-    shots: '20 perlas / cometas',
-    pricePiece: 0,
-    unitLabel: 'Precio por confirmar',
-    image: './img/candela-romana-8-tiros.webp',
-    alt: 'Candela romana de 20 tiros — Imagen de referencia',
-    inStock: true,
-    isTempImage: false,
-    naturalPhoto: true,
-    featuredLanding: false
-  },
-  {
     id: 'fx-candela-multiefecto',
-    name: 'Candela profesional multiefecto',
+    name: 'Candela profesional multi efecto',
     category: 'Candelas',
     badge: 'Imagen de referencia',
-    shots: 'Ráfaga de altura',
-    pricePiece: 0,
-    unitLabel: 'Precio por confirmar',
+    shots: 'Silbato, cometa, mina, cracker',
+    pricePiece: 450,
+    unitLabel: 'Por pieza',
     image: './img/candela-romana-8-tiros.webp',
-    alt: 'Candela profesional multiefecto — Imagen de referencia',
+    alt: 'Candela profesional multi efecto — Imagen de referencia',
     inStock: true,
     isTempImage: false,
     naturalPhoto: true,
@@ -683,7 +654,10 @@ const dom = {
   shipAddress: $('ship-address'),
   shipZip: $('ship-zip'),
   shipState: $('ship-state'),
-  shipReferences: $('ship-references')
+  shipReferences: $('ship-references'),
+  ytFacade: $('yt-facade'),
+  ytPlayBtn: $('yt-facade-play'),
+  ytTriggerBtn: $('yt-play-trigger')
 };
 
 /* ==========================================================================
@@ -734,7 +708,8 @@ function hydrateSocialsAndFooter() {
       el.target = '_blank';
       el.rel = 'noopener noreferrer';
     } else {
-      el.title = `${key === 'tiktok' ? 'TikTok' : 'Facebook'} (enlace pendiente)`;
+      const labels = { tiktok: 'TikTok', facebook: 'Facebook', youtube: 'YouTube' };
+      el.title = `${labels[key] || 'Red social'} (enlace pendiente)`;
     }
   });
 }
@@ -1279,6 +1254,27 @@ function setMobileMenu(open) {
   }
 }
 
+function activateYoutubeFacade() {
+  if (!dom.ytFacade) return;
+  const videoId = dom.ytFacade.dataset.videoId;
+  if (!videoId) return;
+
+  // En file:// YouTube bloquea iframes por falta de cabecera Referer/Origin (Error 153)
+  if (window.location?.protocol === 'file:') {
+    window.open(`https://www.youtube.com/shorts/${encodeURIComponent(videoId)}`, '_blank', 'noopener,noreferrer');
+    announce('Abriendo video en YouTube');
+    return;
+  }
+
+  if (dom.ytFacade.dataset.loaded === '1') return;
+  dom.ytFacade.dataset.loaded = '1';
+  dom.ytFacade.innerHTML = `<iframe src="https://www.youtube.com/embed/${esc(videoId)}?autoplay=1&rel=0&playsinline=1" title="Crisantemo de 5 pulgadas color amarillo — FX Pirotecnia" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+  if (dom.ytTriggerBtn) {
+    dom.ytTriggerBtn.disabled = true;
+    dom.ytTriggerBtn.textContent = 'Reproduciendo video...';
+  }
+}
+
 function bindEvents() {
   window.addEventListener('scroll', syncNavbarScroll, { passive: true });
 
@@ -1430,6 +1426,9 @@ function bindEvents() {
   });
 
   dom.checkoutSubmitBtn?.addEventListener('click', handleCheckoutSubmit);
+
+  dom.ytPlayBtn?.addEventListener('click', activateYoutubeFacade);
+  dom.ytTriggerBtn?.addEventListener('click', activateYoutubeFacade);
 
   bindPackageButtons();
 
