@@ -693,11 +693,12 @@ main > .section:not(.hero) {
 .hero-glow {
   position: absolute;
   inset: -25% -15% auto;
-  height: 560px;
+  height: 580px;
   pointer-events: none;
   background:
-    radial-gradient(circle at 20% 42%, rgba(255, 77, 166, 0.20), transparent 48%),
-    radial-gradient(circle at 80% 35%, rgba(255, 255, 255, 0.09), transparent 45%);
+    radial-gradient(circle at 18% 58%, rgba(255, 77, 166, 0.11), transparent 44%),
+    radial-gradient(circle at 74% 44%, rgba(225, 48, 32, 0.16), transparent 48%),
+    radial-gradient(circle at 82% 72%, rgba(245, 145, 38, 0.08), transparent 42%);
 }
 
 .hero-sparks {
@@ -829,12 +830,37 @@ main > .section:not(.hero) {
   margin-top: 24px;
 }
 
+.hero-visual-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-ambient-light {
+  position: absolute;
+  inset: -24px;
+  z-index: -1;
+  border-radius: 36px;
+  background-image: url('./img/hero-castillo.webp');
+  background-size: cover;
+  background-position: center;
+  filter: blur(52px) saturate(1.48) brightness(1.06);
+  opacity: 0.62;
+  transform: translateZ(0) scale(1.03);
+  pointer-events: none;
+}
+
 .hero-visual-frame {
+  position: relative;
+  z-index: 1;
   border-radius: 20px;
   overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  box-shadow: var(--shadow-glow);
+  border: 1px solid rgba(255, 118, 72, 0.24);
+  background: var(--bg-base);
+  box-shadow:
+    0 22px 58px rgba(0, 0, 0, 0.72),
+    12px -12px 44px rgba(225, 42, 32, 0.28),
+    -12px -8px 42px rgba(232, 52, 34, 0.24),
+    0 16px 46px rgba(245, 140, 38, 0.18);
 }
 
 .hero-visual-frame img {
