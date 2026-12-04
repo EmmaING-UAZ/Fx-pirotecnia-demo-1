@@ -780,48 +780,18 @@
     </div>
 
     <div id="cart-drawer-footer" class="cart-drawer-footer" hidden>
-      <fieldset class="delivery-selector">
-        <legend>Modalidad de entrega</legend>
-        <p class="delivery-hint">Sin tienda física: coordinamos entrega en punto acordado o envíos nacionales por WhatsApp.</p>
-        <div class="delivery-options">
-          <label class="delivery-pill">
-            <input type="radio" name="deliveryMethod" value="Punto a convenir" checked />
-            <span>Punto a convenir</span>
-          </label>
-          <label class="delivery-pill">
-            <input type="radio" name="deliveryMethod" value="Envíos nacionales" />
-            <span>Envíos nacionales</span>
-          </label>
-        </div>
-      </fieldset>
-
-      <div id="drawer-point-fields" class="cart-meta-fields">
-        <div class="cart-customer-field">
-          <label for="cart-customer-name">Tu nombre (opcional)</label>
-          <input type="text" id="cart-customer-name" placeholder="Ej. Carlos" autocomplete="name" />
-        </div>
-        <div class="cart-customer-field">
-          <label for="cart-delivery-zone">Zona / ciudad (opcional)</label>
-          <input type="text" id="cart-delivery-zone" placeholder="Ej. Zumpango / CDMX" autocomplete="address-level2" />
-        </div>
-      </div>
-
       <div class="cart-total-row">
         <span>Total estimado</span>
         <strong id="cart-total-amount" class="cart-total-price">$0 MXN</strong>
       </div>
 
       <a
-        id="cart-whatsapp-btn"
-        href="#"
-        target="_blank"
-        rel="noopener noreferrer"
+        id="cart-proceed-btn"
+        href="./carrito.html"
         class="btn btn-primary btn-full"
       >
-        Enviar pedido por WhatsApp →
+        Proceder con el pedido →
       </a>
-
-      <a href="./carrito.html" class="cart-page-link">Ver carrito completo / llenar envío</a>
     </div>
   </aside>
 </body>

@@ -10,8 +10,8 @@ Sitio web y tienda en línea en producción para **FX Pirotecnia** (`produccion/
   - Selector `Docena (12)` / `Gruesa (144)` en cohetones con precios confirmados.
   - Banner y botón directo **"Contáctanos y conseguimos lo que buscas →"** para artículos no listados o conocidos con otro nombre (precarga lo buscado al WhatsApp).
 - **Carrito dedicado y Envíos nacionales (`carrito.html`):**
-  - El carrito lateral en `index.html` y `tienda.html` mantiene opciones **`Punto a convenir`** y **`Envíos nacionales`** (al elegir *Envíos nacionales*, el botón dirige a `carrito.html` para no saturar el cajón).
-  - `carrito.html` incluye el formulario completo de envío (*nombre, teléfono, correo electrónico, dirección, código postal, estado y referencias*) validado y formateado al WhatsApp de FX Pirotecnia sin mencionar paqueterías.
+  - El cajón lateral del carrito en `index.html` y `tienda.html` muestra solo el resumen de artículos, total estimado y el botón **`Proceder con el pedido →`** hacia `carrito.html`.
+  - `carrito.html` tiene por defecto **`Envíos nacionales`** (con formulario de *nombre, teléfono, correo, dirección, código postal, estado y referencias*), **`Punto a convenir`** como segunda opción (sin tienda física) y el botón **`Finalizar pedido`**.
 - **WhatsApp profesional directo a FX Pirotecnia (`55 7924 3593`):**
   - Sin mencionar nombres personales; operación sin tienda física.
 - **Colaboradores:** `La Pólvora`, `F.A.M.A.`, `Pirotecnia Romel` y `Hermanos Villedas` (`img/logo-hermanos-villedas.webp`).

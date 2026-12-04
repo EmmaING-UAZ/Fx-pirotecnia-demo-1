@@ -601,7 +601,7 @@ const setStore = (key, val) => {
   try { localStorage.setItem(key, JSON.stringify(val)); } catch { /* noop */ }
 };
 
-const rawDelivery = getStore(DELIVERY_KEY, 'Punto a convenir');
+const rawDelivery = getStore(DELIVERY_KEY, 'Envíos nacionales');
 const savedShipping = getStore(SHIPPING_KEY, {});
 
 const state = {
@@ -610,7 +610,7 @@ const state = {
   modes: {},
   cardQty: {},
   cart: Array.isArray(getStore(CART_KEY, [])) ? getStore(CART_KEY, []) : [],
-  deliveryMethod: rawDelivery === 'Envíos nacionales' ? 'Envíos nacionales' : 'Punto a convenir',
+  deliveryMethod: rawDelivery === 'Punto a convenir' ? 'Punto a convenir' : 'Envíos nacionales',
   customerName: typeof getStore(CUSTOMER_KEY, '') === 'string' ? getStore(CUSTOMER_KEY, '') : '',
   deliveryZone: typeof getStore(ZONE_KEY, '') === 'string' ? getStore(ZONE_KEY, '') : '',
   shipping: {
@@ -661,11 +661,10 @@ const dom = {
   cartEmpty: $('cart-empty'),
   cartFooter: $('cart-drawer-footer'),
   cartDrawerCount: $('cart-drawer-count'),
-  drawerPointFields: $('drawer-point-fields'),
   cartCustomerName: $('cart-customer-name'),
   cartDeliveryZone: $('cart-delivery-zone'),
   cartTotalAmount: $('cart-total-amount'),
-  cartWhatsappBtn: $('cart-whatsapp-btn'),
+  cartProceedBtn: $('cart-proceed-btn'),
   cartBrowseLink: $('cart-browse-link'),
   headerCartCount: $('header-cart-count'),
   mobileCartBar: $('mobile-cart-bar'),
@@ -998,22 +997,8 @@ function syncCartSummary() {
     dom.mobileCartSummary.textContent = `Ver carrito (${qtyTotal} ${qtyTotal === 1 ? 'pza' : 'pzas'}) — ${barAmt}`;
   }
 
-  if (dom.drawerPointFields) dom.drawerPointFields.hidden = isNational;
-
-  if (dom.cartWhatsappBtn) {
-    if (!has) {
-      dom.cartWhatsappBtn.href = '#';
-    } else if (isNational) {
-      dom.cartWhatsappBtn.href = './carrito.html';
-      dom.cartWhatsappBtn.removeAttribute('target');
-      dom.cartWhatsappBtn.removeAttribute('rel');
-      dom.cartWhatsappBtn.textContent = 'Continuar a datos de envío →';
-    } else {
-      dom.cartWhatsappBtn.href = waUrl(buildWhatsappMessage(amountTotal, hasUnpriced));
-      dom.cartWhatsappBtn.setAttribute('target', '_blank');
-      dom.cartWhatsappBtn.setAttribute('rel', 'noopener noreferrer');
-      dom.cartWhatsappBtn.textContent = 'Enviar pedido por WhatsApp →';
-    }
+  if (dom.cartProceedBtn) {
+    dom.cartProceedBtn.href = has ? './carrito.html' : '#';
   }
 
   if (dom.page === 'cart') {
@@ -1024,7 +1009,7 @@ function syncCartSummary() {
     }
     if (dom.checkoutSubheading) {
       dom.checkoutSubheading.textContent = isNational
-        ? 'Completa los campos requeridos (*) para mandar tu pedido listo por WhatsApp.'
+        ? 'Completa los campos requeridos (*) para finalizar tu pedido.'
         : 'Opcional: indícanos tu nombre y zona aproximada para coordinar la entrega.';
     }
     if (dom.checkoutWaResult) dom.checkoutWaResult.hidden = true;

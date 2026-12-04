@@ -174,7 +174,7 @@
           <span class="eyebrow">PEDIDO Y LOGÍSTICA · FX PIROTECNIA</span>
           <h1 id="cart-page-title" class="store-hero-title">Tu Carrito y Envíos Nacionales</h1>
           <p class="section-lead">
-            Ajusta tus productos, elige la modalidad de entrega y envía tu pedido completo directo por WhatsApp.
+            Revisa tus productos, completa tus datos de entrega y finaliza tu pedido.
           </p>
         </div>
         <a href="./tienda.html" class="btn btn-secondary">← Seguir comprando</a>
@@ -208,48 +208,33 @@
 
             <fieldset class="delivery-selector checkout-delivery-box">
               <legend>Modalidad de entrega</legend>
-              <p class="delivery-hint">Sin tienda física: coordinamos entrega en punto acordado o envíos nacionales directo por WhatsApp.</p>
+              <p class="delivery-hint">Sin tienda física: realizamos envíos nacionales o entrega en punto a convenir.</p>
               <div class="delivery-options">
                 <label class="delivery-pill">
-                  <input type="radio" name="deliveryMethod" value="Punto a convenir" checked />
-                  <span>Punto a convenir</span>
+                  <input type="radio" name="deliveryMethod" value="Envíos nacionales" checked />
+                  <span>Envíos nacionales</span>
                 </label>
                 <label class="delivery-pill">
-                  <input type="radio" name="deliveryMethod" value="Envíos nacionales" />
-                  <span>Envíos nacionales</span>
+                  <input type="radio" name="deliveryMethod" value="Punto a convenir" />
+                  <span>Punto a convenir</span>
                 </label>
               </div>
             </fieldset>
           </div>
 
-          <!-- Columna 2: Datos del cliente y envío + botón WhatsApp -->
+          <!-- Columna 2: Datos del cliente y envío + botón Finalizar pedido -->
           <div class="checkout-panel checkout-panel--form">
             <div class="checkout-panel-head">
               <div>
-                <h2 id="checkout-form-heading">Datos de entrega</h2>
-                <p class="muted" id="checkout-form-subheading">Completa tu información para armar el pedido.</p>
+                <h2 id="checkout-form-heading">Datos del cliente y envío nacional</h2>
+                <p class="muted" id="checkout-form-subheading">Completa los campos requeridos (*) para finalizar tu pedido.</p>
               </div>
             </div>
 
-            <!-- Modalidad 1: Punto a convenir -->
-            <div id="point-delivery-panel" class="checkout-point-panel">
-              <div class="cart-customer-field">
-                <label for="cart-customer-name">Tu nombre (opcional)</label>
-                <input type="text" id="cart-customer-name" placeholder="Ej. Carlos" autocomplete="name" />
-              </div>
-              <div class="cart-customer-field">
-                <label for="cart-delivery-zone">Zona o punto aproximado (opcional)</label>
-                <input type="text" id="cart-delivery-zone" placeholder="Ej. Zumpango / CDMX Norte" autocomplete="address-level2" />
-              </div>
-              <p class="checkout-security-note">
-                Coordinamos el punto y horario exacto directamente contigo por WhatsApp.
-              </p>
-            </div>
-
-            <!-- Modalidad 2: Envíos nacionales -->
-            <form id="checkout-shipping-form" class="shipping-form-grid" novalidate hidden>
+            <!-- Modalidad 1 (Principal): Envíos nacionales -->
+            <form id="checkout-shipping-form" class="shipping-form-grid" novalidate>
               <p class="checkout-security-note shipping-span-full">
-                Modalidad <strong>Envíos nacionales</strong>: registra tus datos completos para gestionar tu envío de forma segura con FX Pirotecnia por WhatsApp.
+                Modalidad <strong>Envíos nacionales</strong>: registra tus datos completos para coordinar tu envío de forma segura.
               </p>
 
               <div class="form-field shipping-span-full">
@@ -322,6 +307,21 @@
               </div>
             </form>
 
+            <!-- Modalidad 2 (Segunda opción): Punto a convenir -->
+            <div id="point-delivery-panel" class="checkout-point-panel" hidden>
+              <div class="cart-customer-field">
+                <label for="cart-customer-name">Tu nombre (opcional)</label>
+                <input type="text" id="cart-customer-name" placeholder="Ej. Carlos" autocomplete="name" />
+              </div>
+              <div class="cart-customer-field">
+                <label for="cart-delivery-zone">Zona o punto aproximado (opcional)</label>
+                <input type="text" id="cart-delivery-zone" placeholder="Ej. Zumpango / CDMX Norte" autocomplete="address-level2" />
+              </div>
+              <p class="checkout-security-note">
+                Coordinamos el punto y horario exacto de entrega directamente contigo.
+              </p>
+            </div>
+
             <p id="checkout-form-error" class="form-error" role="alert" hidden></p>
 
             <div class="checkout-summary-box">
@@ -331,13 +331,13 @@
               </div>
 
               <button type="button" id="checkout-submit-btn" class="btn btn-primary btn-full">
-                Enviar pedido por WhatsApp →
+                Finalizar pedido
               </button>
 
               <div id="checkout-wa-result" class="quote-result" hidden>
-                <p>Pedido listo para enviar por WhatsApp:</p>
+                <p>Pedido generado:</p>
                 <a id="checkout-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
-                  Abrir WhatsApp con mi pedido →
+                  Confirmar pedido →
                 </a>
               </div>
             </div>
