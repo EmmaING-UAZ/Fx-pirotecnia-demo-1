@@ -130,6 +130,7 @@ const PRODUCTS = [
     alt: 'Crisantemos 2 pulgadas — Mortero bazuka 2 pulgadas',
     inStock: true,
     isTempImage: false,
+    fullContain: true,
     featuredLanding: false
   },
   {
@@ -452,12 +453,12 @@ const PRODUCTS = [
     id: 'fx-candela-8',
     name: 'Candelas romanas 8 tiros',
     category: 'Candelas',
-    badge: '8 Tiros · Armazón',
+    badge: 'Imagen de referencia',
     shots: '8 tubos con mecha rápida',
     pricePiece: 300,
     unitLabel: 'c/u',
     image: './img/candela-romana-8-tiros.webp',
-    alt: 'Candelas romanas 8 tiros en armazón azul con mecha amarilla',
+    alt: 'Candelas romanas 8 tiros — Imagen de referencia',
     inStock: true,
     isTempImage: false,
     naturalPhoto: true,
@@ -467,42 +468,45 @@ const PRODUCTS = [
     id: 'fx-candela-10',
     name: 'Candela romana 10 tiros',
     category: 'Candelas',
-    badge: 'Candelas · Ref.',
+    badge: 'Imagen de referencia',
     shots: '10 perlas de color',
     pricePiece: 0,
     unitLabel: 'Precio por confirmar',
-    image: './img/imagen-temporal.svg',
-    alt: 'Candela romana de 10 tiros — Imagen temporal',
+    image: './img/candela-romana-8-tiros.webp',
+    alt: 'Candela romana de 10 tiros — Imagen de referencia',
     inStock: true,
-    isTempImage: true,
+    isTempImage: false,
+    naturalPhoto: true,
     featuredLanding: false
   },
   {
     id: 'fx-candela-20',
     name: 'Candela romana 20 tiros',
     category: 'Candelas',
-    badge: 'Candelas · Ref.',
+    badge: 'Imagen de referencia',
     shots: '20 perlas / cometas',
     pricePiece: 0,
     unitLabel: 'Precio por confirmar',
-    image: './img/imagen-temporal.svg',
-    alt: 'Candela romana de 20 tiros — Imagen temporal',
+    image: './img/candela-romana-8-tiros.webp',
+    alt: 'Candela romana de 20 tiros — Imagen de referencia',
     inStock: true,
-    isTempImage: true,
+    isTempImage: false,
+    naturalPhoto: true,
     featuredLanding: false
   },
   {
     id: 'fx-candela-multiefecto',
     name: 'Candela profesional multiefecto',
     category: 'Candelas',
-    badge: 'Candelas · Ref.',
+    badge: 'Imagen de referencia',
     shots: 'Ráfaga de altura',
     pricePiece: 0,
     unitLabel: 'Precio por confirmar',
-    image: './img/imagen-temporal.svg',
-    alt: 'Candela profesional multiefecto — Imagen temporal',
+    image: './img/candela-romana-8-tiros.webp',
+    alt: 'Candela profesional multiefecto — Imagen de referencia',
     inStock: true,
-    isTempImage: true,
+    isTempImage: false,
+    naturalPhoto: true,
     featuredLanding: false
   },
 
@@ -735,7 +739,9 @@ function productCardHtml(p, idx = 99) {
   const inCart = getProductCartQty(p.id);
   const mediaClass = p.isTempImage
     ? 'product-media product-media--temp'
-    : (p.naturalPhoto ? 'product-media product-media--natural' : 'product-media');
+    : (p.naturalPhoto
+      ? 'product-media product-media--natural'
+      : (p.fullContain ? 'product-media product-media--full-contain' : 'product-media'));
   const badgeClass = p.isTempImage ? 'tech-badge tech-badge--temp' : 'tech-badge';
   const imgPriority = dom.page === 'store' && idx < 2
     ? 'loading="eager" fetchpriority="high" decoding="sync"'

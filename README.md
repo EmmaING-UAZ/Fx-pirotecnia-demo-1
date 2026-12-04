@@ -15,6 +15,6 @@ Sitio web y tienda en línea en producción para **FX Pirotecnia** (`produccion/
 
 ## Pendientes por confirmar con el cliente (Bloque B)
 
-1. **Fotos faltantes en tienda (`img/imagen-temporal.svg`):** `Candelas` (3 referencias restantes: 10 tiros, 20 tiros, multiefecto) y 5 clásicos de juguetería comercial (`Luces de bengala`, `Ollitas de luz`, `Cohete silbador`, `Huevo de dragón`, `Mariposas`).
+1. **Fotos faltantes en tienda (`img/imagen-temporal.svg`):** 5 clásicos de juguetería comercial (`Luces de bengala`, `Ollitas de luz`, `Cohete silbador`, `Huevo de dragón`, `Mariposas`); las `Candelas` usan foto de referencia visual (`Imagen de referencia`).
 2. **Precios por confirmar (`app.js`):** validar `Crisantemos 4" (Presentación Ecológica / Mix)` (`$250` ref.) y asignar precio real a los artículos marcados como `"Precio por confirmar"` (`pricePiece: 0`).
 3. **Redes y logística final:** URL de TikTok (Facebook ya conectado), enlaces opcionales de colaboradores en `app.js` y confirmación final de zonas de entrega.
