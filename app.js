@@ -10,7 +10,7 @@ const STORE = {
   currency: 'MXN',
   socials: {
     tiktok: '',   // Pegar aquí URL de TikTok cuando esté lista
-    facebook: ''  // Pegar aquí URL de Facebook cuando esté lista
+    facebook: 'https://www.facebook.com/share/1JHCozwbxh/?mibextid=wwXIfr'
   }
 };
 

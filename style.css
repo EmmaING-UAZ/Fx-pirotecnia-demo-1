@@ -1038,6 +1038,20 @@ main > .section:not(.hero) {
   color: var(--text-secondary);
 }
 
+.package-media-slot--photo {
+  padding: 0;
+  border-style: solid;
+  border-color: var(--border-subtle);
+  overflow: hidden;
+}
+
+.package-media-slot--photo img {
+  width: 100%;
+  height: 156px;
+  object-fit: cover;
+  display: block;
+}
+
 .package-desc {
   margin: 0;
   font-size: 0.9rem;
