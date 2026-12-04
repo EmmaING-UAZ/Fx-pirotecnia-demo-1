@@ -841,15 +841,13 @@ main > .section:not(.hero) {
 
 .hero-ambient-light {
   position: absolute;
-  inset: -24px;
+  inset: -34px;
   z-index: -1;
-  border-radius: 36px;
-  background-image: url('./img/hero-castillo.webp');
-  background-size: cover;
-  background-position: center;
-  filter: blur(52px) saturate(1.48) brightness(1.06);
-  opacity: 0.62;
-  transform: translateZ(0) scale(1.03);
+  border-radius: 40px;
+  background:
+    radial-gradient(ellipse at 26% 24%, rgba(235, 50, 32, 0.36), transparent 58%),
+    radial-gradient(ellipse at 82% 20%, rgba(215, 38, 28, 0.34), transparent 56%),
+    radial-gradient(ellipse at 52% 82%, rgba(245, 145, 38, 0.24), transparent 60%);
   pointer-events: none;
 }
 
@@ -869,8 +867,19 @@ main > .section:not(.hero) {
 
 .hero-visual-frame img {
   width: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+/* Defer layout/paint for offscreen landing sections on mobile */
+#historia,
+#video-destacado,
+#servicios,
+#jugueteria,
+#seguridad,
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
 }
 
 /* ==========================================================================
