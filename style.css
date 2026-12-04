@@ -685,20 +685,23 @@ main > .section:not(.hero) {
 .hero {
   position: relative;
   overflow: hidden;
-  padding-top: calc(var(--header-h) + 34px);
-  padding-bottom: 54px;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--header-h) + 28px);
+  padding-bottom: 44px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .hero-glow {
   position: absolute;
-  inset: -25% -15% auto;
-  height: 580px;
+  inset: 0;
   pointer-events: none;
   background:
     radial-gradient(circle at 18% 58%, rgba(255, 77, 166, 0.11), transparent 44%),
-    radial-gradient(circle at 74% 44%, rgba(225, 48, 32, 0.16), transparent 48%),
-    radial-gradient(circle at 82% 72%, rgba(245, 145, 38, 0.08), transparent 42%);
+    radial-gradient(circle at 74% 48%, rgba(225, 48, 32, 0.16), transparent 48%),
+    radial-gradient(circle at 82% 74%, rgba(245, 145, 38, 0.08), transparent 42%);
 }
 
 .hero-sparks {
@@ -722,6 +725,7 @@ main > .section:not(.hero) {
 .hero-layout {
   position: relative;
   z-index: 1;
+  width: 100%;
   display: grid;
   grid-template-columns: 1fr;
   gap: 28px;
