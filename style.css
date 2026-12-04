@@ -917,6 +917,14 @@ main > .section:not(.hero) {
   background: var(--bg-surface);
 }
 
+.story-media-frame img {
+  width: 100%;
+  aspect-ratio: 6 / 7;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
 /* ==========================================================================
    4. SERVICIOS PERSONALIZADOS + COTIZADOR DE EVENTO / CASTILLO
    ========================================================================== */
@@ -1073,8 +1081,10 @@ main > .section:not(.hero) {
 
 .package-media-slot--photo img {
   width: 100%;
-  height: 156px;
+  height: auto;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
+  object-position: center;
   display: block;
 }
 
