@@ -590,6 +590,7 @@ const CART_KEY = 'fx_pirotecnia_prod_cart_v1';
 const DELIVERY_KEY = 'fx_pirotecnia_prod_delivery_v1';
 const CUSTOMER_KEY = 'fx_pirotecnia_prod_customer_v1';
 const ZONE_KEY = 'fx_pirotecnia_prod_zone_v1';
+const SHIPPING_KEY = 'fx_pirotecnia_prod_shipping_v1';
 
 const $ = (id) => document.getElementById(id);
 
@@ -600,15 +601,27 @@ const setStore = (key, val) => {
   try { localStorage.setItem(key, JSON.stringify(val)); } catch { /* noop */ }
 };
 
+const rawDelivery = getStore(DELIVERY_KEY, 'Punto a convenir');
+const savedShipping = getStore(SHIPPING_KEY, {});
+
 const state = {
   category: 'Todos',
   query: '',
   modes: {},
   cardQty: {},
   cart: Array.isArray(getStore(CART_KEY, [])) ? getStore(CART_KEY, []) : [],
-  deliveryMethod: getStore(DELIVERY_KEY, 'Punto a convenir'),
+  deliveryMethod: rawDelivery === 'Envíos nacionales' ? 'Envíos nacionales' : 'Punto a convenir',
   customerName: typeof getStore(CUSTOMER_KEY, '') === 'string' ? getStore(CUSTOMER_KEY, '') : '',
   deliveryZone: typeof getStore(ZONE_KEY, '') === 'string' ? getStore(ZONE_KEY, '') : '',
+  shipping: {
+    name: typeof savedShipping?.name === 'string' ? savedShipping.name : '',
+    phone: typeof savedShipping?.phone === 'string' ? savedShipping.phone : '',
+    email: typeof savedShipping?.email === 'string' ? savedShipping.email : '',
+    address: typeof savedShipping?.address === 'string' ? savedShipping.address : '',
+    zip: typeof savedShipping?.zip === 'string' ? savedShipping.zip : '',
+    state: typeof savedShipping?.state === 'string' ? savedShipping.state : '',
+    references: typeof savedShipping?.references === 'string' ? savedShipping.references : ''
+  },
   lastFocused: null
 };
 
@@ -648,6 +661,7 @@ const dom = {
   cartEmpty: $('cart-empty'),
   cartFooter: $('cart-drawer-footer'),
   cartDrawerCount: $('cart-drawer-count'),
+  drawerPointFields: $('drawer-point-fields'),
   cartCustomerName: $('cart-customer-name'),
   cartDeliveryZone: $('cart-delivery-zone'),
   cartTotalAmount: $('cart-total-amount'),
@@ -655,7 +669,22 @@ const dom = {
   cartBrowseLink: $('cart-browse-link'),
   headerCartCount: $('header-cart-count'),
   mobileCartBar: $('mobile-cart-bar'),
-  mobileCartSummary: $('mobile-cart-summary')
+  mobileCartSummary: $('mobile-cart-summary'),
+  pointDeliveryPanel: $('point-delivery-panel'),
+  nationalShippingPanel: $('checkout-shipping-form'),
+  checkoutHeading: $('checkout-form-heading'),
+  checkoutSubheading: $('checkout-form-subheading'),
+  checkoutError: $('checkout-form-error'),
+  checkoutSubmitBtn: $('checkout-submit-btn'),
+  checkoutWaResult: $('checkout-wa-result'),
+  checkoutWaLink: $('checkout-wa-link'),
+  shipName: $('ship-name'),
+  shipPhone: $('ship-phone'),
+  shipEmail: $('ship-email'),
+  shipAddress: $('ship-address'),
+  shipZip: $('ship-zip'),
+  shipState: $('ship-state'),
+  shipReferences: $('ship-references')
 };
 
 /* ==========================================================================
@@ -921,12 +950,25 @@ function buildWhatsappMessage(amountTotal, hasUnpriced) {
     `*Modalidad:* ${state.deliveryMethod}`
   ];
 
-  const cleanZone = state.deliveryZone.trim();
-  const cleanName = state.customerName.trim();
-  if (cleanZone) lines.push(`*Zona / Ciudad:* ${cleanZone}`);
-  if (cleanName) lines.push(`*Cliente:* ${cleanName}`);
+  if (state.deliveryMethod === 'Envíos nacionales') {
+    const s = state.shipping;
+    lines.push('', '*Datos del cliente y envío:*');
+    if (s.name.trim()) lines.push(`• *Nombre:* ${s.name.trim()}`);
+    if (s.phone.trim()) lines.push(`• *Teléfono:* ${s.phone.trim()}`);
+    if (s.email.trim()) lines.push(`• *Correo:* ${s.email.trim()}`);
+    if (s.address.trim()) lines.push(`• *Dirección:* ${s.address.trim()}`);
+    if (s.zip.trim()) lines.push(`• *Código postal:* ${s.zip.trim()}`);
+    if (s.state.trim()) lines.push(`• *Estado:* ${s.state.trim()}`);
+    if (s.references.trim()) lines.push(`• *Referencias:* ${s.references.trim()}`);
+    lines.push('', '¿Me confirman disponibilidad, precios y seguimiento de mi envío nacional?');
+  } else {
+    const cleanZone = state.deliveryZone.trim();
+    const cleanName = state.customerName.trim();
+    if (cleanZone) lines.push(`*Zona / Ciudad:* ${cleanZone}`);
+    if (cleanName) lines.push(`*Cliente:* ${cleanName}`);
+    lines.push('', '¿Me confirman disponibilidad, precios y logística de entrega?');
+  }
 
-  lines.push('', '¿Me confirman disponibilidad, precios y logística de entrega?');
   return lines.join('\n');
 }
 
@@ -935,28 +977,129 @@ function syncCartSummary() {
   const amountTotal = state.cart.reduce((s, i) => s + (i.unitPrice * i.qty), 0);
   const hasUnpriced = state.cart.some((i) => !i.unitPrice || i.unitPrice <= 0);
   const has = qtyTotal > 0;
+  const isNational = state.deliveryMethod === 'Envíos nacionales';
 
-  dom.headerCartCount.textContent = String(qtyTotal);
-  dom.cartDrawerCount.textContent = `${qtyTotal} ${qtyTotal === 1 ? 'pieza' : 'piezas'}`;
-  dom.cartTotalAmount.textContent = hasUnpriced && amountTotal > 0
-    ? `${money(amountTotal)} + por cotizar`
-    : (amountTotal > 0 ? money(amountTotal) : 'A cotizar');
+  if (dom.headerCartCount) dom.headerCartCount.textContent = String(qtyTotal);
+  if (dom.cartDrawerCount) dom.cartDrawerCount.textContent = `${qtyTotal} ${qtyTotal === 1 ? 'pieza' : 'piezas'}`;
+  if (dom.cartTotalAmount) {
+    dom.cartTotalAmount.textContent = hasUnpriced && amountTotal > 0
+      ? `${money(amountTotal)} + por cotizar`
+      : (amountTotal > 0 ? money(amountTotal) : 'A cotizar');
+  }
 
-  dom.cartEmpty.hidden = has;
-  dom.cartFooter.hidden = !has;
-  dom.clearCartBtn.hidden = !has;
-  dom.mobileCartBar.hidden = !has;
-  document.body.classList.toggle('has-mobile-cart-bar', has);
+  if (dom.cartEmpty) dom.cartEmpty.hidden = has;
+  if (dom.cartFooter) dom.cartFooter.hidden = !has;
+  if (dom.clearCartBtn) dom.clearCartBtn.hidden = !has;
+  if (dom.mobileCartBar) dom.mobileCartBar.hidden = !has;
+  document.body.classList.toggle('has-mobile-cart-bar', has && dom.page !== 'cart');
 
-  if (has) {
+  if (dom.mobileCartSummary && has) {
     const barAmt = amountTotal > 0 ? money(amountTotal) : 'Cotizar';
     dom.mobileCartSummary.textContent = `Ver carrito (${qtyTotal} ${qtyTotal === 1 ? 'pza' : 'pzas'}) — ${barAmt}`;
-    dom.cartWhatsappBtn.href = waUrl(buildWhatsappMessage(amountTotal, hasUnpriced));
-  } else {
-    dom.cartWhatsappBtn.href = '#';
+  }
+
+  if (dom.drawerPointFields) dom.drawerPointFields.hidden = isNational;
+
+  if (dom.cartWhatsappBtn) {
+    if (!has) {
+      dom.cartWhatsappBtn.href = '#';
+    } else if (isNational) {
+      dom.cartWhatsappBtn.href = './carrito.html';
+      dom.cartWhatsappBtn.removeAttribute('target');
+      dom.cartWhatsappBtn.removeAttribute('rel');
+      dom.cartWhatsappBtn.textContent = 'Continuar a datos de envío →';
+    } else {
+      dom.cartWhatsappBtn.href = waUrl(buildWhatsappMessage(amountTotal, hasUnpriced));
+      dom.cartWhatsappBtn.setAttribute('target', '_blank');
+      dom.cartWhatsappBtn.setAttribute('rel', 'noopener noreferrer');
+      dom.cartWhatsappBtn.textContent = 'Enviar pedido por WhatsApp →';
+    }
+  }
+
+  if (dom.page === 'cart') {
+    if (dom.pointDeliveryPanel) dom.pointDeliveryPanel.hidden = isNational;
+    if (dom.nationalShippingPanel) dom.nationalShippingPanel.hidden = !isNational;
+    if (dom.checkoutHeading) {
+      dom.checkoutHeading.textContent = isNational ? 'Datos del cliente y envío nacional' : 'Datos para punto a convenir';
+    }
+    if (dom.checkoutSubheading) {
+      dom.checkoutSubheading.textContent = isNational
+        ? 'Completa los campos requeridos (*) para mandar tu pedido listo por WhatsApp.'
+        : 'Opcional: indícanos tu nombre y zona aproximada para coordinar la entrega.';
+    }
+    if (dom.checkoutWaResult) dom.checkoutWaResult.hidden = true;
+    if (dom.checkoutError) dom.checkoutError.hidden = true;
   }
 
   updateCardCartBadges();
+}
+
+function hydrateShippingInputs() {
+  if (!state.shipping.name && state.customerName) {
+    state.shipping.name = state.customerName;
+  }
+  if (dom.shipName) dom.shipName.value = state.shipping.name;
+  if (dom.shipPhone) dom.shipPhone.value = state.shipping.phone;
+  if (dom.shipEmail) dom.shipEmail.value = state.shipping.email;
+  if (dom.shipAddress) dom.shipAddress.value = state.shipping.address;
+  if (dom.shipZip) dom.shipZip.value = state.shipping.zip;
+  if (dom.shipState) dom.shipState.value = state.shipping.state;
+  if (dom.shipReferences) dom.shipReferences.value = state.shipping.references;
+}
+
+function handleCheckoutSubmit() {
+  if (state.cart.length === 0) return;
+
+  if (state.deliveryMethod === 'Envíos nacionales') {
+    const s = state.shipping;
+    const phoneDigits = s.phone.replace(/\D/g, '');
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.email.trim());
+    const zipOk = /^\d{5}$/.test(s.zip.trim());
+
+    let msg = '';
+    let focusEl = null;
+    if (s.name.trim().length < 2) {
+      msg = 'Escribe tu nombre completo para registrar el envío.';
+      focusEl = dom.shipName;
+    } else if (phoneDigits.length < 10) {
+      msg = 'Ingresa un número de teléfono válido (al menos 10 dígitos).';
+      focusEl = dom.shipPhone;
+    } else if (!emailOk) {
+      msg = 'Ingresa un correo electrónico válido.';
+      focusEl = dom.shipEmail;
+    } else if (s.address.trim().length < 5) {
+      msg = 'Escribe tu dirección completa (calle, número y colonia).';
+      focusEl = dom.shipAddress;
+    } else if (!zipOk) {
+      msg = 'Ingresa un código postal válido de 5 dígitos.';
+      focusEl = dom.shipZip;
+    } else if (!s.state.trim()) {
+      msg = 'Selecciona tu estado de la lista.';
+      focusEl = dom.shipState;
+    } else if (s.references.trim().length < 3) {
+      msg = 'Agrega referencias de tu domicilio para ubicar mejor la entrega.';
+      focusEl = dom.shipReferences;
+    }
+
+    if (msg) {
+      if (dom.checkoutError) {
+        dom.checkoutError.textContent = msg;
+        dom.checkoutError.hidden = false;
+      }
+      focusEl?.focus();
+      return;
+    }
+  }
+
+  if (dom.checkoutError) dom.checkoutError.hidden = true;
+  const amountTotal = state.cart.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
+  const hasUnpriced = state.cart.some((i) => !i.unitPrice || i.unitPrice <= 0);
+  const url = waUrl(buildWhatsappMessage(amountTotal, hasUnpriced));
+
+  if (dom.checkoutWaLink) dom.checkoutWaLink.href = url;
+  if (dom.checkoutWaResult) dom.checkoutWaResult.hidden = false;
+  announce('Pedido listo para enviar por WhatsApp');
+  window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 function renderCart() {
@@ -1000,6 +1143,7 @@ function renderCart() {
   });
   if (dom.cartCustomerName) dom.cartCustomerName.value = state.customerName;
   if (dom.cartDeliveryZone) dom.cartDeliveryZone.value = state.deliveryZone;
+  if (dom.page === 'cart') hydrateShippingInputs();
 }
 
 function toggleDrawer(open) {
@@ -1174,10 +1318,10 @@ function bindEvents() {
   dom.headerSearchForm?.addEventListener('submit', (e) => {
     e.preventDefault();
     const q = (dom.headerSearch?.value || '').trim();
-    if (dom.page === 'landing') {
-      window.location.href = q ? `./tienda.html?q=${encodeURIComponent(q)}` : './tienda.html';
-    } else {
+    if (dom.page === 'store') {
       setSearchQuery(q);
+    } else {
+      window.location.href = q ? `./tienda.html?q=${encodeURIComponent(q)}` : './tienda.html';
     }
   });
 
@@ -1279,6 +1423,28 @@ function bindEvents() {
     setStore(ZONE_KEY, state.deliveryZone);
     syncCartSummary();
   });
+
+  const shippingBindings = [
+    [dom.shipName, 'name'],
+    [dom.shipPhone, 'phone'],
+    [dom.shipEmail, 'email'],
+    [dom.shipAddress, 'address'],
+    [dom.shipZip, 'zip'],
+    [dom.shipState, 'state'],
+    [dom.shipReferences, 'references']
+  ];
+  shippingBindings.forEach(([el, key]) => {
+    if (!el) return;
+    const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+    el.addEventListener(evt, (e) => {
+      state.shipping[key] = e.target.value;
+      setStore(SHIPPING_KEY, state.shipping);
+      if (dom.checkoutError) dom.checkoutError.hidden = true;
+      if (dom.checkoutWaResult) dom.checkoutWaResult.hidden = true;
+    });
+  });
+
+  dom.checkoutSubmitBtn?.addEventListener('click', handleCheckoutSubmit);
 
   bindPackageButtons();
 

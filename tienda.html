@@ -361,20 +361,20 @@
     <div id="cart-drawer-footer" class="cart-drawer-footer" hidden>
       <fieldset class="delivery-selector">
         <legend>Modalidad de entrega</legend>
-        <p class="delivery-hint">Sin tienda física: coordinamos entrega en punto acordado o envío por WhatsApp.</p>
+        <p class="delivery-hint">Sin tienda física: coordinamos entrega en punto acordado o envíos nacionales por WhatsApp.</p>
         <div class="delivery-options">
           <label class="delivery-pill">
             <input type="radio" name="deliveryMethod" value="Punto a convenir" checked />
             <span>Punto a convenir</span>
           </label>
           <label class="delivery-pill">
-            <input type="radio" name="deliveryMethod" value="Cotizar envío" />
-            <span>Cotizar envío</span>
+            <input type="radio" name="deliveryMethod" value="Envíos nacionales" />
+            <span>Envíos nacionales</span>
           </label>
         </div>
       </fieldset>
 
-      <div class="cart-meta-fields">
+      <div id="drawer-point-fields" class="cart-meta-fields">
         <div class="cart-customer-field">
           <label for="cart-customer-name">Tu nombre (opcional)</label>
           <input type="text" id="cart-customer-name" placeholder="Ej. Carlos" autocomplete="name" />
@@ -399,6 +399,8 @@
       >
         Enviar pedido por WhatsApp →
       </a>
+
+      <a href="./carrito.html" class="cart-page-link">Ver carrito completo / llenar envío</a>
     </div>
   </aside>
 </body>
