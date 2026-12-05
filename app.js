@@ -572,7 +572,10 @@ const setStore = (key, val) => {
   try { localStorage.setItem(key, JSON.stringify(val)); } catch { /* noop */ }
 };
 
+const rawCart = getStore(CART_KEY, []);
 const rawDelivery = getStore(DELIVERY_KEY, 'Envíos nacionales');
+const rawCustomer = getStore(CUSTOMER_KEY, '');
+const rawZone = getStore(ZONE_KEY, '');
 const savedShipping = getStore(SHIPPING_KEY, {});
 
 const state = {
@@ -580,10 +583,10 @@ const state = {
   query: '',
   modes: {},
   cardQty: {},
-  cart: Array.isArray(getStore(CART_KEY, [])) ? getStore(CART_KEY, []) : [],
+  cart: Array.isArray(rawCart) ? rawCart : [],
   deliveryMethod: rawDelivery === 'Punto a convenir' ? 'Punto a convenir' : 'Envíos nacionales',
-  customerName: typeof getStore(CUSTOMER_KEY, '') === 'string' ? getStore(CUSTOMER_KEY, '') : '',
-  deliveryZone: typeof getStore(ZONE_KEY, '') === 'string' ? getStore(ZONE_KEY, '') : '',
+  customerName: typeof rawCustomer === 'string' ? rawCustomer : '',
+  deliveryZone: typeof rawZone === 'string' ? rawZone : '',
   shipping: {
     name: typeof savedShipping?.name === 'string' ? savedShipping.name : '',
     phone: typeof savedShipping?.phone === 'string' ? savedShipping.phone : '',
@@ -690,12 +693,16 @@ function getProductCartQty(productId) {
    ========================================================================== */
 function syncNavbarScroll() {
   if (!dom.siteHeader) return;
-  dom.siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+  const scrolled = window.scrollY > 24;
+  if (dom.siteHeader.classList.contains('is-scrolled') !== scrolled) {
+    dom.siteHeader.classList.toggle('is-scrolled', scrolled);
+  }
 }
 
 function hydrateSocialsAndFooter() {
   const year = $('current-year');
-  if (year) year.textContent = String(new Date().getFullYear());
+  const yrStr = String(new Date().getFullYear());
+  if (year && year.textContent !== yrStr) year.textContent = yrStr;
   if (dom.cartCustomerName && state.customerName) {
     dom.cartCustomerName.value = state.customerName;
   }
@@ -704,9 +711,9 @@ function hydrateSocialsAndFooter() {
     const key = el.dataset.social;
     const url = String(STORE.socials?.[key] || '').trim();
     if (/^https?:\/\//i.test(url)) {
-      el.href = url;
-      el.target = '_blank';
-      el.rel = 'noopener noreferrer';
+      if (el.href !== url) el.href = url;
+      if (el.target !== '_blank') el.target = '_blank';
+      if (el.rel !== 'noopener noreferrer') el.rel = 'noopener noreferrer';
     } else {
       const labels = { tiktok: 'TikTok', facebook: 'Facebook', youtube: 'YouTube' };
       el.title = `${labels[key] || 'Red social'} (enlace pendiente)`;
@@ -716,6 +723,9 @@ function hydrateSocialsAndFooter() {
 
 function renderCollaborators() {
   if (!dom.collabList) return;
+  if (dom.collabList.children && dom.collabList.children.length === COLLABORATORS.length && !COLLABORATORS.some((c) => c.url)) {
+    return;
+  }
   dom.collabList.innerHTML = COLLABORATORS.map((c) => {
     const inner = c.logo
       ? `<img src="${esc(c.logo)}" alt="${esc(c.name)}" width="${c.w || 64}" height="${c.h || 22}" decoding="async" />`
@@ -1456,10 +1466,32 @@ function bindEvents() {
   });
 }
 
+const deferTask = (fn) => {
+  if (typeof setTimeout === 'function') setTimeout(fn, 0);
+  else fn();
+};
+
 document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('link[rel="preload"][as="style"]').forEach((l) => { l.rel = 'stylesheet'; });
   syncNavbarScroll();
-  hydrateSocialsAndFooter();
   renderCollaborators();
+
+  if (dom.page === 'landing') {
+    const initialQty = state.cart.reduce((s, i) => s + i.qty, 0);
+    if (dom.headerCartCount) dom.headerCartCount.textContent = String(initialQty);
+    bindEvents();
+
+    deferTask(() => {
+      hydrateSocialsAndFooter();
+      renderCart();
+      deferTask(() => {
+        renderLandingFeatured();
+      });
+    });
+    return;
+  }
+
+  hydrateSocialsAndFooter();
 
   if (dom.page === 'store') {
     const params = new URLSearchParams(window.location.search);
@@ -1470,8 +1502,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (dom.catalogSearch) dom.catalogSearch.value = initialQuery;
     }
     renderStoreCatalog();
-  } else {
-    renderLandingFeatured();
   }
 
   renderCart();
