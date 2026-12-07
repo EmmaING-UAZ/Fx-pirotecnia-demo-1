@@ -39,6 +39,7 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+  touch-action: manipulation;
 }
 
 body {
@@ -50,12 +51,23 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+  touch-action: manipulation;
 }
 
 img {
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+button,
+input,
+select,
+textarea,
+a,
+label,
+[role="button"] {
+  touch-action: manipulation;
 }
 
 button,
@@ -1461,6 +1473,103 @@ main > .section:not(.hero) {
   display: none;
 }
 
+@media (max-width: 639px) {
+  .product-card {
+    border-radius: 12px;
+  }
+
+  .product-body {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .tech-badge,
+  .stock-badge {
+    top: 6px;
+    left: 6px;
+    padding: 3px 7px;
+    font-size: 0.64rem;
+    max-width: calc(100% - 12px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .stock-badge {
+    left: auto;
+    right: 6px;
+  }
+
+  .product-cat {
+    font-size: 0.7rem;
+    line-height: 1.25;
+  }
+
+  .product-title {
+    font-size: 0.88rem;
+    line-height: 1.22;
+  }
+
+  .presentation-toggle {
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .toggle-btn {
+    min-height: 28px;
+    padding: 4px;
+    font-size: 0.7rem;
+  }
+
+  .product-price-row {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .price-amount {
+    font-size: 1.05rem;
+  }
+
+  .price-unit {
+    font-size: 0.7rem;
+  }
+
+  .in-cart-chip {
+    font-size: 0.66rem;
+    padding: 2px 7px;
+  }
+
+  .product-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .qty-control--card {
+    width: 100%;
+    height: 34px;
+    justify-content: space-between;
+  }
+
+  .qty-control--card .qty-btn {
+    flex: 1;
+    height: 32px;
+  }
+
+  .qty-control--card .qty-input {
+    width: 36px;
+    height: 28px;
+    font-size: 0.86rem;
+  }
+
+  .add-btn {
+    width: 100%;
+    min-height: 36px;
+    padding: 7px 10px;
+    font-size: 0.82rem;
+  }
+}
+
 @media (max-width: 768px) {
   .category-pills {
     scrollbar-width: none;
@@ -1519,8 +1628,8 @@ main > .section:not(.hero) {
 
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
 /* Rendimiento (CLS): reserva espacio del catálogo hasta el primer render de app.js */
@@ -2437,6 +2546,103 @@ main > .section:not(.hero) {
 /* ==========================================================================
    MEDIA QUERIES RESPONSIVE
    ========================================================================== */
+@media (max-width: 639px) {
+  .product-card {
+    border-radius: 12px;
+  }
+
+  .product-body {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .tech-badge,
+  .stock-badge {
+    top: 6px;
+    left: 6px;
+    padding: 3px 7px;
+    font-size: 0.64rem;
+    max-width: calc(100% - 12px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .stock-badge {
+    left: auto;
+    right: 6px;
+  }
+
+  .product-cat {
+    font-size: 0.7rem;
+    line-height: 1.25;
+  }
+
+  .product-title {
+    font-size: 0.88rem;
+    line-height: 1.22;
+  }
+
+  .presentation-toggle {
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .toggle-btn {
+    min-height: 28px;
+    padding: 4px;
+    font-size: 0.7rem;
+  }
+
+  .product-price-row {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .price-amount {
+    font-size: 1.05rem;
+  }
+
+  .price-unit {
+    font-size: 0.7rem;
+  }
+
+  .in-cart-chip {
+    font-size: 0.66rem;
+    padding: 2px 7px;
+  }
+
+  .product-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .qty-control--card {
+    width: 100%;
+    height: 34px;
+    justify-content: space-between;
+  }
+
+  .qty-control--card .qty-btn {
+    flex: 1;
+    height: 32px;
+  }
+
+  .qty-control--card .qty-input {
+    width: 36px;
+    height: 28px;
+    font-size: 0.86rem;
+  }
+
+  .add-btn {
+    width: 100%;
+    min-height: 36px;
+    padding: 7px 10px;
+    font-size: 0.82rem;
+  }
+}
+
 @media (max-width: 768px) {
   body.has-mobile-cart-bar .site-footer {
     padding-bottom: 84px;
@@ -2478,6 +2684,7 @@ main > .section:not(.hero) {
 
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
 
   .services-grid,
