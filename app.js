@@ -1629,30 +1629,12 @@ function activateYoutubeFacade() {
   if (dom.ytFacade.dataset.loaded === '1') return;
 
   const videoSrc = dom.ytFacade.dataset.videoSrc;
-  if (videoSrc) {
-    dom.ytFacade.dataset.loaded = '1';
-    dom.ytFacade.innerHTML = `<video src="${esc(videoSrc)}" controls autoplay playsinline preload="auto" aria-label="Desempeño real de bombas profesionales FX Pirotecnia"></video>`;
-    const vid = dom.ytFacade.querySelector('video');
-    vid?.play?.()?.catch?.(() => {});
-    if (dom.ytTriggerBtn) {
-      dom.ytTriggerBtn.disabled = true;
-      dom.ytTriggerBtn.textContent = 'Reproduciendo video...';
-    }
-    return;
-  }
-
-  const videoId = dom.ytFacade.dataset.videoId;
-  if (!videoId) return;
-
-  // En file:// YouTube bloquea iframes por falta de cabecera Referer/Origin (Error 153)
-  if (window.location?.protocol === 'file:') {
-    window.open(`https://www.youtube.com/shorts/${encodeURIComponent(videoId)}`, '_blank', 'noopener,noreferrer');
-    announce('Abriendo video en YouTube');
-    return;
-  }
+  if (!videoSrc) return;
 
   dom.ytFacade.dataset.loaded = '1';
-  dom.ytFacade.innerHTML = `<iframe src="https://www.youtube.com/embed/${esc(videoId)}?autoplay=1&rel=0&playsinline=1" title="Desempeño real de bombas profesionales — FX Pirotecnia" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+  dom.ytFacade.innerHTML = `<video src="${esc(videoSrc)}" controls autoplay playsinline preload="auto" aria-label="Desempeño real de bombas profesionales FX Pirotecnia"></video>`;
+  const vid = dom.ytFacade.querySelector('video');
+  vid?.play?.()?.catch?.(() => {});
   if (dom.ytTriggerBtn) {
     dom.ytTriggerBtn.disabled = true;
     dom.ytTriggerBtn.textContent = 'Reproduciendo video...';
