@@ -21,3 +21,10 @@ Sitio web y tienda en línea en producción para **FX Pirotecnia** (`produccion/
 1. **Fotos faltantes en tienda (`img/imagen-temporal.svg`):** 5 clásicos de juguetería comercial (`Luces de bengala`, `Ollitas de luz`, `Cohete silbador`, `Huevo de dragón`, `Mariposas`); las `Candelas` usan foto de referencia visual (`Imagen de referencia`).
 2. **Precios por confirmar (`app.js`):** validar `Crisantemos 4" (Presentación Ecológica / Mix)` (`$250` ref.) y asignar precio real a los artículos marcados como `"Precio por confirmar"` (`pricePiece: 0`).
 3. **Redes y logística final:** URL de TikTok (Facebook ya conectado), enlaces opcionales de colaboradores en `app.js` y confirmación final de zonas de entrega.
+
+## Rendimiento (Lighthouse móvil 100 · auditoría 2026-12-07)
+
+- **Fuentes autoalojadas** en `fonts/` (Plus Jakarta Sans + Space Grotesk, OFL) con `preload` y `@font-face` inline (`<style id="font-faces">`) en los 3 HTML. No volver a enlazar Google Fonts: añade 2 orígenes externos y relayouts al cargar.
+- **Tienda:** `#product-grid` lleva `data-pending` (reserva alto hasta el primer render → sin CLS) y `app.js` pinta el catálogo por lotes (`CATALOG_FIRST_BATCH` / `CATALOG_NEXT_BATCH`).
+- **Index:** `hero-castillo-480.webp` se precarga porque el fondo difuminado del hero es el elemento LCP en móvil.
+- Tras editar `app.js` o `style.css`, **regenerar** `app.min.js` y `style.min.css` (los HTML cargan los `.min`). Si cambias reglas del hero/header, actualiza también el `critical-css` inline de `index.html`.

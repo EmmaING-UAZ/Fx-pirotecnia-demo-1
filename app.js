@@ -1423,6 +1423,22 @@ function syncInquiryLinks() {
   if (dom.emptyInquiryWa) dom.emptyInquiryWa.href = href;
 }
 
+/* Rendimiento (TBT/INP): el catálogo se pinta por lotes para no bloquear el hilo principal.
+   El primer lote cubre la pantalla; el resto se agrega en tareas cortas. Un render nuevo
+   (filtro o búsqueda) cancela los lotes pendientes del anterior. */
+const CATALOG_FIRST_BATCH = 12;
+const CATALOG_NEXT_BATCH = 16;
+let catalogRenderToken = 0;
+
+function appendCatalogBatch(items, start, token) {
+  if (token !== catalogRenderToken || start >= items.length) return;
+  const end = Math.min(items.length, start + CATALOG_NEXT_BATCH);
+  let html = '';
+  for (let i = start; i < end; i += 1) html += productCardHtml(items[i], i);
+  dom.productGrid.insertAdjacentHTML('beforeend', html);
+  if (end < items.length) setTimeout(() => appendCatalogBatch(items, end, token), 0);
+}
+
 function renderStoreCatalog() {
   if (!dom.productGrid) return;
   const q = norm(state.query);
@@ -1435,7 +1451,13 @@ function renderStoreCatalog() {
     dom.catalogCount.textContent = `${items.length} ${items.length === 1 ? 'producto' : 'productos'}`;
   }
   if (dom.catalogEmpty) dom.catalogEmpty.hidden = items.length > 0;
-  dom.productGrid.innerHTML = items.length ? items.map((p, idx) => productCardHtml(p, idx)).join('') : '';
+  const token = ++catalogRenderToken;
+  const firstEnd = Math.min(items.length, CATALOG_FIRST_BATCH);
+  let html = '';
+  for (let i = 0; i < firstEnd; i += 1) html += productCardHtml(items[i], i);
+  dom.productGrid.innerHTML = html;
+  if (dom.productGrid.hasAttribute('data-pending')) dom.productGrid.removeAttribute('data-pending');
+  if (firstEnd < items.length) setTimeout(() => appendCatalogBatch(items, firstEnd, token), 0);
   syncInquiryLinks();
 }
 

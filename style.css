@@ -1512,10 +1512,20 @@ main > .section:not(.hero) {
   color: var(--text-secondary);
 }
 
+/* Rendimiento (CLS): conserva la altura de la línea mientras app.js escribe el conteo */
+.catalog-count:empty::before {
+  content: "\00a0";
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
   gap: 16px;
+}
+
+/* Rendimiento (CLS): reserva espacio del catálogo hasta el primer render de app.js */
+.product-grid[data-pending] {
+  min-height: 100vh;
 }
 
 .product-card {
