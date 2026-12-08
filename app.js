@@ -449,21 +449,6 @@ const PRODUCTS = [
     featuredLanding: false
   },
   {
-    id: 'fx-cometin',
-    name: 'Cometín',
-    category: 'Juguetería Comercial',
-    badge: 'Comercial · Luz',
-    shots: '100 piezas',
-    pricePiece: 120,
-    unitLabel: 'Bolsa (100 pzas)',
-    image: './img/prod-29-cometin.webp',
-    alt: 'Cometín con 100 piezas FX Pirotecnia',
-    inStock: true,
-    isTempImage: false,
-    naturalPhoto: true,
-    featuredLanding: false
-  },
-  {
     id: 'fx-cometin-luz-fria',
     name: 'Cometín luz fría o titanium',
     category: 'Juguetería Comercial',
