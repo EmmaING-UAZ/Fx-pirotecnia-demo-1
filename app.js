@@ -344,14 +344,14 @@ const PRODUCTS = [
   },
   {
     id: 'fx-chisperos-interior',
-    name: 'Chisperos para interior (chispa fría)',
+    name: 'Chisperos para interior (lluvia fría)',
     category: 'Juguetería Comercial',
     badge: 'Pendiente de precio y foto',
     shots: 'Descripción pendiente',
     pricePiece: 0,
     unitLabel: 'Descripción y precio pendiente',
     image: './img/imagen-temporal.svg',
-    alt: 'Chisperos para interior chispa fría — Pendiente de foto',
+    alt: 'Chisperos para interior lluvia fría — Pendiente de foto',
     inStock: true,
     isTempImage: true,
     featuredLanding: false
