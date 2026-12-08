@@ -329,6 +329,34 @@ const PRODUCTS = [
     featuredLanding: true
   },
   {
+    id: 'fx-chisperos-exterior',
+    name: 'Chisperos para exterior',
+    category: 'Juguetería Comercial',
+    badge: 'Pendiente de precio y foto',
+    shots: 'Descripción pendiente',
+    pricePiece: 0,
+    unitLabel: 'Descripción y precio pendiente',
+    image: './img/imagen-temporal.svg',
+    alt: 'Chisperos para exterior — Pendiente de foto',
+    inStock: true,
+    isTempImage: true,
+    featuredLanding: false
+  },
+  {
+    id: 'fx-chisperos-interior',
+    name: 'Chisperos para interior (chispa fría)',
+    category: 'Juguetería Comercial',
+    badge: 'Pendiente de precio y foto',
+    shots: 'Descripción pendiente',
+    pricePiece: 0,
+    unitLabel: 'Descripción y precio pendiente',
+    image: './img/imagen-temporal.svg',
+    alt: 'Chisperos para interior chispa fría — Pendiente de foto',
+    inStock: true,
+    isTempImage: true,
+    featuredLanding: false
+  },
+  {
     id: 'fx-chispitas-cometin',
     name: 'Chispitas de luz cometín',
     category: 'Juguetería Comercial',
@@ -794,6 +822,20 @@ const PRODUCTS = [
     featuredLanding: false
   },
   {
+    id: 'fx-mini-vuelta',
+    name: 'Mini vuelta (castillo de maqueta)',
+    category: 'Juguetería Comercial',
+    badge: 'Pendiente de precio y foto',
+    shots: 'Descripción pendiente',
+    pricePiece: 0,
+    unitLabel: 'Descripción y precio pendiente',
+    image: './img/imagen-temporal.svg',
+    alt: 'Mini vuelta para castillo de maqueta — Pendiente de foto',
+    inStock: true,
+    isTempImage: true,
+    featuredLanding: false
+  },
+  {
     id: 'fx-ollitas-luz',
     name: 'Ollitas de luz',
     category: 'Juguetería Comercial',
@@ -896,6 +938,20 @@ const PRODUCTS = [
     inStock: true,
     isTempImage: false,
     naturalPhoto: true,
+    featuredLanding: false
+  },
+  {
+    id: 'fx-rollos-mecha-rapida',
+    name: 'Rollos de mecha rápida',
+    category: 'Profesional 3"–8"',
+    badge: 'Pendiente de precio y foto',
+    shots: 'Descripción pendiente',
+    pricePiece: 0,
+    unitLabel: 'Descripción y precio pendiente',
+    image: './img/imagen-temporal.svg',
+    alt: 'Rollos de mecha rápida — Pendiente de foto',
+    inStock: true,
+    isTempImage: true,
     featuredLanding: false
   },
   {
