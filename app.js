@@ -20,7 +20,8 @@ const COLLABORATORS = [
   { slug: 'la-polvora', name: 'La Pólvora', logo: './img/logo-la-polvora.webp', w: 75, h: 19, url: '' },
   { slug: 'fama', name: 'F.A.M.A.', logo: './img/logo-fama.webp', w: 37, h: 22, url: '' },
   { slug: 'romel', name: 'Pirotecnia Romel', logo: './img/logo-romel.webp', w: 40, h: 22, url: '' },
-  { slug: 'hermanos-villedas', name: 'Hermanos Villedas', logo: './img/logo-hermanos-villedas.webp', w: 25, h: 25, url: '' }
+  { slug: 'hermanos-villedas', name: 'Hermanos Villedas', logo: './img/logo-hermanos-villedas.webp', w: 25, h: 25, url: '' },
+  { slug: 'las-estrellas', name: 'Pirotecnia Las Estrellas', logo: './img/logo-las-estrellas.webp', w: 40, h: 28, url: '' }
 ];
 
 /* ==========================================================================
@@ -568,6 +569,20 @@ const PRODUCTS = [
     featuredLanding: false
   },
   {
+    id: 'fx-crisantemo-3-trueno',
+    name: 'Crisantemo de 3 pulgadas (Trueno)',
+    category: 'Trueno',
+    badge: 'Pendiente de precio y foto',
+    shots: 'Descripción pendiente',
+    pricePiece: 0,
+    unitLabel: 'Descripción y precio pendiente',
+    image: './img/imagen-temporal.svg',
+    alt: 'Crisantemo de 3 pulgadas de trueno — Pendiente de foto',
+    inStock: true,
+    isTempImage: true,
+    featuredLanding: false
+  },
+  {
     id: 'fx-crisantemo-4-pulgadas',
     name: 'Crisantemo de 4 pulgadas',
     category: 'Crisantemos',
@@ -580,6 +595,34 @@ const PRODUCTS = [
     inStock: true,
     isTempImage: false,
     naturalPhoto: true,
+    featuredLanding: false
+  },
+  {
+    id: 'fx-crisantemo-4-trueno',
+    name: 'Crisantemo de 4 pulgadas (Trueno)',
+    category: 'Trueno',
+    badge: 'Pendiente de precio y foto',
+    shots: 'Descripción pendiente',
+    pricePiece: 0,
+    unitLabel: 'Descripción y precio pendiente',
+    image: './img/imagen-temporal.svg',
+    alt: 'Crisantemo de 4 pulgadas de trueno — Pendiente de foto',
+    inStock: true,
+    isTempImage: true,
+    featuredLanding: false
+  },
+  {
+    id: 'fx-crisantemos-2',
+    name: 'Crisantemos 2"',
+    category: 'Crisantemos',
+    badge: 'Pendiente de foto',
+    shots: 'Calibre 2"',
+    pricePiece: 50,
+    unitLabel: 'Por pieza',
+    image: './img/imagen-temporal.svg',
+    alt: 'Crisantemos de 2 pulgadas — Imagen pendiente',
+    inStock: true,
+    isTempImage: true,
     featuredLanding: false
   },
   {
@@ -752,11 +795,59 @@ const PRODUCTS = [
     name: 'Luz de castillo',
     category: 'Juguetería Comercial',
     badge: 'Pendiente de foto',
-    shots: '144 piezas',
+    shots: '144 piezas (6, 10 y 11 cm)',
+    defaultOption: '11cm',
+    options: [
+      { key: '6cm', toggleLabel: '6 cm', price: 0, unitLabel: 'Luz mini · 6 cm (144 pzas)' },
+      { key: '10cm', toggleLabel: '10 cm', price: 0, unitLabel: 'Luz de torito · 10 cm (144 pzas)' },
+      { key: '11cm', toggleLabel: '11 cm', price: 500, unitLabel: 'Luz de castillo especial · 11 cm (144 pzas)' }
+    ],
     pricePiece: 500,
-    unitLabel: 'Gruesa (144 pzas)',
+    unitLabel: 'Luz de castillo especial · 11 cm (144 pzas)',
     image: './img/imagen-temporal.svg',
-    alt: 'Luz de castillo 144 piezas — Imagen pendiente',
+    alt: 'Luz de castillo en 6 cm, 10 cm y 11 cm (144 piezas) — Imagen pendiente',
+    inStock: true,
+    isTempImage: true,
+    featuredLanding: false
+  },
+  {
+    id: 'fx-maqueta-castillo',
+    name: 'Maqueta de Castillo a escala',
+    category: 'Maquetas a Escala',
+    badge: 'Sin pólvora · Pendiente de precio',
+    shots: 'Decorativa funcional con motor',
+    pricePiece: 0,
+    unitLabel: 'Descripción y precio pendiente',
+    image: './img/imagen-temporal.svg',
+    alt: 'Maqueta de castillo a escala funcional sin pólvora — Imagen pendiente',
+    inStock: true,
+    isTempImage: true,
+    featuredLanding: false
+  },
+  {
+    id: 'fx-maqueta-portada',
+    name: 'Maqueta de Portada a escala',
+    category: 'Maquetas a Escala',
+    badge: 'Sin pólvora · Pendiente de precio',
+    shots: 'Decorativa funcional con diseño a medida',
+    pricePiece: 0,
+    unitLabel: 'Descripción y precio pendiente',
+    image: './img/imagen-temporal.svg',
+    alt: 'Maqueta de portada a escala decorativa — Imagen pendiente',
+    inStock: true,
+    isTempImage: true,
+    featuredLanding: false
+  },
+  {
+    id: 'fx-maqueta-torito',
+    name: 'Maqueta de Torito a escala',
+    category: 'Maquetas a Escala',
+    badge: 'Sin pólvora · Pendiente de precio',
+    shots: 'Decorativa tradicional en miniatura',
+    pricePiece: 0,
+    unitLabel: 'Descripción y precio pendiente',
+    image: './img/imagen-temporal.svg',
+    alt: 'Maqueta de torito tradicional a escala — Imagen pendiente',
     inStock: true,
     isTempImage: true,
     featuredLanding: false
@@ -893,6 +984,20 @@ const PRODUCTS = [
     inStock: true,
     isTempImage: false,
     naturalPhoto: true,
+    featuredLanding: false
+  },
+  {
+    id: 'fx-maqueta-piezas',
+    name: 'Piezas y mecanismos de maqueta',
+    category: 'Maquetas a Escala',
+    badge: 'Sin pólvora · Pendiente de precio',
+    shots: 'Ruedas giratorias y componentes',
+    pricePiece: 0,
+    unitLabel: 'Descripción y precio pendiente',
+    image: './img/imagen-temporal.svg',
+    alt: 'Piezas y mecanismos giratorios para maqueta a escala — Imagen pendiente',
+    inStock: true,
+    isTempImage: true,
     featuredLanding: false
   },
   {
@@ -1369,12 +1474,39 @@ function renderCollaborators() {
 /* ==========================================================================
    6. RENDERIZADO DE TARJETAS CON CONTADOR DE PIEZAS Y PRESENTACIÓN
    ========================================================================== */
+function resolveProductOption(product, requestedMode) {
+  if (Array.isArray(product.options) && product.options.length > 0) {
+    const key = requestedMode || product.defaultOption || product.options[0].key;
+    const opt = product.options.find((o) => o.key === key) || product.options[0];
+    return {
+      key: opt.key,
+      price: Number(opt.price) || 0,
+      unitLabel: opt.unitLabel || product.unitLabel || 'Por pieza',
+      shots: opt.shots || product.shots || '',
+      hasToggle: product.options.length > 1,
+      buttons: product.options.map((o) => ({ key: o.key, label: o.toggleLabel || o.label || o.key }))
+    };
+  }
+  const hasPack = Boolean(product.pricePack);
+  const key = hasPack && requestedMode === 'pack' ? 'pack' : 'piece';
+  return {
+    key,
+    price: Number(key === 'pack' ? product.pricePack : product.pricePiece) || 0,
+    unitLabel: key === 'pack' ? (product.packLabel || 'Paquete') : (product.pieceLabel || product.unitLabel || 'Por pieza'),
+    shots: product.shots || '',
+    hasToggle: hasPack,
+    buttons: hasPack ? [
+      { key: 'piece', label: product.toggleLabelA || 'Pieza' },
+      { key: 'pack', label: product.toggleLabelB || 'Paquete' }
+    ] : []
+  };
+}
+
 function productCardHtml(p, idx = 99) {
   const off = p.inStock ? '' : 'disabled';
-  const hasPack = Boolean(p.pricePack);
-  const mode = hasPack && state.modes[p.id] === 'pack' ? 'pack' : 'piece';
-  const price = mode === 'pack' ? p.pricePack : p.pricePiece;
-  const unit = mode === 'pack' ? p.packLabel : (p.pieceLabel || p.unitLabel || 'Por pieza');
+  const opt = resolveProductOption(p, state.modes[p.id]);
+  const price = opt.price;
+  const unit = opt.unitLabel;
   const cardQty = state.cardQty[p.id] || 1;
   const inCart = getProductCartQty(p.id);
   const mediaClass = p.isTempImage
@@ -1387,10 +1519,10 @@ function productCardHtml(p, idx = 99) {
     ? 'loading="eager" fetchpriority="high" decoding="sync"'
     : 'loading="lazy" decoding="async"';
 
-  const toggleHtml = hasPack ? `
-      <div class="presentation-toggle" role="group" aria-label="Presentación de ${esc(p.name)}">
-        <button type="button" class="toggle-btn ${mode === 'piece' ? 'is-selected' : ''}" data-action="mode" data-mode="piece" data-id="${esc(p.id)}" aria-pressed="${mode === 'piece'}" ${off}>${esc(p.toggleLabelA || 'Pieza')}</button>
-        <button type="button" class="toggle-btn ${mode === 'pack' ? 'is-selected' : ''}" data-action="mode" data-mode="pack" data-id="${esc(p.id)}" aria-pressed="${mode === 'pack'}" ${off}>${esc(p.toggleLabelB || 'Paquete')}</button>
+  const toggleCls = opt.buttons.length >= 3 ? 'presentation-toggle presentation-toggle--3' : 'presentation-toggle';
+  const toggleHtml = opt.hasToggle ? `
+      <div class="${toggleCls}" role="group" aria-label="Presentación de ${esc(p.name)}">
+        ${opt.buttons.map((b) => `<button type="button" class="toggle-btn ${opt.key === b.key ? 'is-selected' : ''}" data-action="mode" data-mode="${esc(b.key)}" data-id="${esc(p.id)}" aria-pressed="${opt.key === b.key}" ${off}>${esc(b.label)}</button>`).join('')}
       </div>` : '';
 
   return `<article class="product-card" data-product-id="${esc(p.id)}">
@@ -1401,7 +1533,7 @@ function productCardHtml(p, idx = 99) {
     </div>
     <div class="product-body">
       <div>
-        <div class="product-cat">${esc(p.category)} · ${esc(p.shots)}</div>
+        <div class="product-cat" data-cat-display>${esc(p.category)} · ${esc(opt.shots)}</div>
         <h3 class="product-title">${esc(p.name)}</h3>
       </div>
       ${toggleHtml}
@@ -1525,13 +1657,11 @@ function setCategory(cat) {
    ========================================================================== */
 function addToCart(product, quantity = 1, activeMode = 'piece') {
   const qty = Math.max(1, parseInt(String(quantity), 10) || 1);
-  const mode = activeMode === 'pack' && product.pricePack ? 'pack' : 'piece';
-  const unitPrice = Number(mode === 'pack' ? product.pricePack : product.pricePiece) || 0;
-  const presentationLabel = mode === 'pack'
-    ? (product.packLabel || 'Paquete')
-    : (product.pieceLabel || product.unitLabel || 'Por pieza');
+  const opt = resolveProductOption(product, activeMode);
+  const unitPrice = opt.price;
+  const presentationLabel = opt.unitLabel;
 
-  const key = `${product.id}::${mode}`;
+  const key = `${product.id}::${opt.key}`;
   const existing = state.cart.find((i) => i.key === key);
   if (existing) existing.qty = Math.min(9999, existing.qty + qty);
   else {
@@ -1849,17 +1979,19 @@ function bindProductGridEvents(gridEl) {
     const qtyInput = card?.querySelector('input[data-action="card-qty-input"]');
 
     if (action === 'mode') {
-      const activeMode = mode === 'pack' && product.pricePack ? 'pack' : 'piece';
-      state.modes[id] = activeMode;
+      const opt = resolveProductOption(product, mode);
+      state.modes[id] = opt.key;
       card.querySelectorAll('.toggle-btn').forEach((t) => {
-        const sel = t.dataset.mode === activeMode;
+        const sel = t.dataset.mode === opt.key;
         t.classList.toggle('is-selected', sel);
         t.setAttribute('aria-pressed', String(sel));
       });
       const priceEl = card.querySelector('[data-price-display]');
       const unitEl = card.querySelector('[data-unit-display]');
-      if (priceEl) priceEl.textContent = money(activeMode === 'pack' ? product.pricePack : product.pricePiece);
-      if (unitEl) unitEl.textContent = activeMode === 'pack' ? product.packLabel : (product.pieceLabel || product.unitLabel || 'Por pieza');
+      const catEl = card.querySelector('[data-cat-display]');
+      if (priceEl) priceEl.textContent = money(opt.price);
+      if (unitEl) unitEl.textContent = opt.unitLabel;
+      if (catEl) catEl.textContent = `${product.category} · ${opt.shots}`;
     } else if (action === 'card-qty-inc' && product.inStock) {
       const next = Math.min(999, (state.cardQty[id] || 1) + 1);
       state.cardQty[id] = next;
@@ -1869,7 +2001,7 @@ function bindProductGridEvents(gridEl) {
       state.cardQty[id] = next;
       if (qtyInput) qtyInput.value = String(next);
     } else if (action === 'add-product' && product.inStock) {
-      const activeMode = state.modes[id] === 'pack' && product.pricePack ? 'pack' : 'piece';
+      const activeMode = resolveProductOption(product, state.modes[id]).key;
       const qty = clampInt(qtyInput ? qtyInput.value : state.cardQty[id], 1, 999) || 1;
       addToCart(product, qty, activeMode);
       state.cardQty[id] = 1;
