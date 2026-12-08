@@ -389,7 +389,7 @@ const PRODUCTS = [
     pricePack: 2500,
     packLabel: 'Gruesa (144 pzas)',
     toggleLabelB: 'Gruesa (144)',
-    image: './img/coheton-trueno-silbato.webp?v=3',
+    image: './img/coheton-trueno-silbato.webp?v=8',
     alt: 'Cohetón de trueno con silbato en vara',
     inStock: true,
     isTempImage: false,
@@ -408,7 +408,7 @@ const PRODUCTS = [
     pricePack: 2100,
     packLabel: 'Gruesa (144 pzas)',
     toggleLabelB: 'Gruesa (144)',
-    image: './img/coheton-trueno-especial.webp?v=3',
+    image: './img/coheton-trueno-especial.webp?v=8',
     alt: 'Cohetón de trueno especial en vara',
     inStock: true,
     isTempImage: false,
@@ -431,6 +431,7 @@ const PRODUCTS = [
     alt: 'Cohetón de trueno tradicional',
     inStock: true,
     isTempImage: false,
+    naturalPhoto: true,
     featuredLanding: false
   },
   {
