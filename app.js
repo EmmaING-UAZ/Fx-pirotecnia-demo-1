@@ -34,14 +34,15 @@ const PRODUCTS = [
     id: 'fx-abanico-acuarela-25',
     name: 'Abanico acuarela 25 disparos',
     category: 'Baterías',
-    badge: 'Pendiente de foto',
+    badge: '25 Tiros · Acuarela',
     shots: '25 disparos',
-    pricePiece: 1750,
+    pricePiece: 680,
     unitLabel: 'Por pieza',
-    image: './img/imagen-temporal.svg',
-    alt: 'Abanico acuarela 25 disparos — Imagen pendiente',
+    image: './img/abanico-acuarela-25.webp?v=1',
+    alt: 'Abanico acuarela 25 disparos FX Pirotecnia',
     inStock: true,
-    isTempImage: true,
+    isTempImage: false,
+    naturalPhoto: true,
     featuredLanding: false
   },
   {
@@ -150,27 +151,12 @@ const PRODUCTS = [
     featuredLanding: false
   },
   {
-    id: 'fx-bateria-mini-cake-19',
-    name: 'Batería mini cake 19',
-    category: 'Baterías',
-    badge: '19 Tiros · Mini Cake',
-    shots: '19 disparos',
-    pricePiece: 1400,
-    unitLabel: 'Por pieza',
-    image: './img/prod-54-bateria-mini-cake-19.webp?v=5',
-    alt: 'Batería mini cake 19 tiros FX Pirotecnia',
-    inStock: true,
-    isTempImage: false,
-    naturalPhoto: true,
-    featuredLanding: true
-  },
-  {
     id: 'fx-baterias-luz-color-25',
     name: 'Baterías de luz y color 25 tiros con mina',
     category: 'Baterías',
     badge: '25 Tiros + Mina',
     shots: 'Luz, color y mina',
-    pricePiece: 1350,
+    pricePiece: 1400,
     unitLabel: 'Por pieza',
     image: './img/prod-55-baterias-luz-color-25.webp?v=5',
     alt: 'Baterías de luz y color 25 tiros con mina FX Pirotecnia',
@@ -313,6 +299,21 @@ const PRODUCTS = [
     isTempImage: false,
     naturalPhoto: true,
     featuredLanding: false
+  },
+  {
+    id: 'fx-bateria-mini-cake-19',
+    name: 'Celebration Year 19 (Año de celebración)',
+    category: 'Baterías',
+    badge: '19 Tiros · Celebration Year',
+    shots: '19 disparos · Año de celebración',
+    pricePiece: 1450,
+    unitLabel: 'Por pieza',
+    image: './img/prod-54-bateria-mini-cake-19.webp?v=5',
+    alt: 'Celebration Year 19 disparos Año de celebración FX Pirotecnia',
+    inStock: true,
+    isTempImage: false,
+    naturalPhoto: true,
+    featuredLanding: true
   },
   {
     id: 'fx-cerillos-estrella',
@@ -526,7 +527,7 @@ const PRODUCTS = [
   {
     id: 'fx-bomba-6',
     name: 'Crisantemo 6"',
-    category: 'Profesional 3"–8"',
+    category: 'Crisantemos',
     badge: 'Calibre 6"',
     shots: 'Bomba profesional 6 pulgadas',
     pricePiece: 420,
@@ -541,7 +542,7 @@ const PRODUCTS = [
   {
     id: 'fx-bomba-8',
     name: 'Crisantemo 8"',
-    category: 'Profesional 3"–8"',
+    category: 'Crisantemos',
     badge: 'Calibre 8"',
     shots: 'Gran formato 8"',
     pricePiece: 550,
@@ -557,12 +558,12 @@ const PRODUCTS = [
     id: 'fx-crisantemo-3-pulgadas',
     name: 'Crisantemo de 3 pulgadas',
     category: 'Crisantemos',
-    badge: 'Calibre 3" · 3 Tiros',
-    shots: 'Con 3 tiros',
-    pricePiece: 180,
-    unitLabel: 'Paquete (3 tiros)',
-    image: './img/prod-57-crisantemo-3-pulgadas.webp?v=3',
-    alt: 'Crisantemo de 3 pulgadas con 3 tiros FX Pirotecnia',
+    badge: 'Calibre 3"',
+    shots: 'Calibre 3" · Pieza individual',
+    pricePiece: 170,
+    unitLabel: 'Por pieza',
+    image: './img/prod-57-crisantemo-3-pulgadas.webp?v=4',
+    alt: 'Crisantemo de 3 pulgadas pieza individual FX Pirotecnia',
     inStock: true,
     isTempImage: false,
     naturalPhoto: true,
@@ -586,12 +587,12 @@ const PRODUCTS = [
     id: 'fx-crisantemo-4-pulgadas',
     name: 'Crisantemo de 4 pulgadas',
     category: 'Crisantemos',
-    badge: 'Calibre 4" · 3 Tiros',
-    shots: 'Con 3 tiros',
-    pricePiece: 680,
-    unitLabel: 'Paquete (3 tiros)',
-    image: './img/prod-58-crisantemo-4-pulgadas.webp?v=3',
-    alt: 'Crisantemo de 4 pulgadas con 3 tiros FX Pirotecnia',
+    badge: 'Calibre 4"',
+    shots: 'Calibre 4" · Pieza individual',
+    pricePiece: 250,
+    unitLabel: 'Por pieza',
+    image: './img/prod-58-crisantemo-4-pulgadas.webp?v=4',
+    alt: 'Crisantemo de 4 pulgadas pieza individual FX Pirotecnia',
     inStock: true,
     isTempImage: false,
     naturalPhoto: true,
@@ -1180,6 +1181,28 @@ const PRODUCTS = [
     featuredLanding: false
   },
   {
+    id: 'fx-tubo-carton-crisantemo',
+    name: 'Tubo de cartón para crisantemo',
+    category: 'Crisantemos',
+    badge: 'Pendiente de precio y foto',
+    shots: 'Calibres 2", 3", 4", 6" y 8"',
+    defaultOption: '2in',
+    options: [
+      { key: '2in', toggleLabel: '2"', price: 0, unitLabel: 'Tubo de cartón · 2" (precio pendiente)' },
+      { key: '3in', toggleLabel: '3"', price: 0, unitLabel: 'Tubo de cartón · 3" (precio pendiente)' },
+      { key: '4in', toggleLabel: '4"', price: 0, unitLabel: 'Tubo de cartón · 4" (precio pendiente)' },
+      { key: '6in', toggleLabel: '6"', price: 0, unitLabel: 'Tubo de cartón · 6" (precio pendiente)' },
+      { key: '8in', toggleLabel: '8"', price: 0, unitLabel: 'Tubo de cartón · 8" (precio pendiente)' }
+    ],
+    pricePiece: 0,
+    unitLabel: 'Tubo de cartón · 2" (precio pendiente)',
+    image: './img/imagen-temporal.svg',
+    alt: 'Tubo de cartón para crisantemo calibres 2, 3, 4, 6 y 8 pulgadas — Imagen pendiente',
+    inStock: true,
+    isTempImage: true,
+    featuredLanding: false
+  },
+  {
     id: 'fx-vara-silbato',
     name: 'Vara de silbato',
     category: 'Trueno',
@@ -1519,7 +1542,7 @@ function productCardHtml(p, idx = 99) {
     ? 'loading="eager" fetchpriority="high" decoding="sync"'
     : 'loading="lazy" decoding="async"';
 
-  const toggleCls = opt.buttons.length >= 3 ? 'presentation-toggle presentation-toggle--3' : 'presentation-toggle';
+  const toggleCls = opt.buttons.length > 2 ? `presentation-toggle presentation-toggle--${opt.buttons.length}` : 'presentation-toggle';
   const toggleHtml = opt.hasToggle ? `
       <div class="${toggleCls}" role="group" aria-label="Presentación de ${esc(p.name)}">
         ${opt.buttons.map((b) => `<button type="button" class="toggle-btn ${opt.key === b.key ? 'is-selected' : ''}" data-action="mode" data-mode="${esc(b.key)}" data-id="${esc(p.id)}" aria-pressed="${opt.key === b.key}" ${off}>${esc(b.label)}</button>`).join('')}

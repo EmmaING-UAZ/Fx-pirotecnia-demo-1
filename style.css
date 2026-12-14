@@ -1525,6 +1525,11 @@ main > .section:not(.hero) {
     font-size: 0.68rem;
   }
 
+  .presentation-toggle--5 .toggle-btn {
+    padding: 4px 1px;
+    font-size: 0.66rem;
+  }
+
   .toggle-btn {
     min-height: 28px;
     padding: 4px;
@@ -1716,6 +1721,10 @@ main > .section:not(.hero) {
 
 .presentation-toggle--3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.presentation-toggle--5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .toggle-btn {
@@ -2605,6 +2614,11 @@ main > .section:not(.hero) {
   .presentation-toggle--3 .toggle-btn {
     padding: 4px 2px;
     font-size: 0.68rem;
+  }
+
+  .presentation-toggle--5 .toggle-btn {
+    padding: 4px 1px;
+    font-size: 0.66rem;
   }
 
   .toggle-btn {
