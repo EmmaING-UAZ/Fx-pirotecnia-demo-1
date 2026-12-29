@@ -211,21 +211,6 @@ const PRODUCTS = [
     featuredLanding: false
   },
   {
-    id: 'fx-bomba-4-pulgadas',
-    name: 'Bomba 4 pulgadas',
-    category: 'Profesional 3"–8"',
-    badge: 'Calibre 4" · Profesional',
-    shots: 'Bomba profesional 4"',
-    pricePiece: 250,
-    unitLabel: 'Por pieza',
-    image: './img/prod-58-crisantemo-4-pulgadas.webp?v=4',
-    alt: 'Bomba 4 pulgadas profesional FX Pirotecnia',
-    inStock: true,
-    isTempImage: false,
-    naturalPhoto: true,
-    featuredLanding: false
-  },
-  {
     id: 'fx-crisantemo-3-trueno',
     name: 'Bombas de trueno de 3"',
     category: 'Trueno',
@@ -618,6 +603,7 @@ const PRODUCTS = [
     id: 'fx-crisantemo-4-pulgadas',
     name: 'Crisantemo de 4 pulgadas',
     category: 'Crisantemos',
+    extraCategories: ['Profesional 3"–8"'],
     badge: 'Calibre 4"',
     shots: 'Calibre 4" · Pieza individual',
     pricePiece: 250,
@@ -1678,12 +1664,20 @@ function appendCatalogBatch(items, start, token) {
   if (end < items.length) setTimeout(() => appendCatalogBatch(items, end, token), 0);
 }
 
+function productMatchesCategory(p, cat) {
+  if (cat === 'Todos') return true;
+  if (p.category === cat) return true;
+  return Array.isArray(p.extraCategories) && p.extraCategories.includes(cat);
+}
+
 function renderStoreCatalog() {
   if (!dom.productGrid) return;
   const q = norm(state.query);
   const items = PRODUCTS.filter((p) => {
-    if (state.category !== 'Todos' && p.category !== state.category) return false;
-    return !q || norm(`${p.name} ${p.category} ${p.badge} ${p.shots} ${Array.isArray(p.includes) ? p.includes.join(' ') : ''}`).includes(q);
+    if (!productMatchesCategory(p, state.category)) return false;
+    const extraCats = Array.isArray(p.extraCategories) ? p.extraCategories.join(' ') : '';
+    const extraInc = Array.isArray(p.includes) ? p.includes.join(' ') : '';
+    return !q || norm(`${p.name} ${p.category} ${extraCats} ${p.badge} ${p.shots} ${extraInc}`).includes(q);
   });
 
   if (dom.catalogCount) {
