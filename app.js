@@ -136,6 +136,21 @@ const PRODUCTS = [
     featuredLanding: false
   },
   {
+    id: 'fx-bateria-25-speed-fire',
+    name: 'Batería 25 tiros (Speed Fire)',
+    category: 'Baterías',
+    badge: '25 Tiros · Speed Fire',
+    shots: '25 disparos',
+    pricePiece: 0,
+    unitLabel: 'Precio pendiente',
+    image: './img/bateria-25-speed-fire.webp?v=1',
+    alt: 'Batería 25 tiros Speed Fire FX Pirotecnia',
+    inStock: true,
+    isTempImage: false,
+    naturalPhoto: true,
+    featuredLanding: false
+  },
+  {
     id: 'fx-bateria-36',
     name: 'Batería 36 tiros (Aurora Boreal)',
     category: 'Baterías',
@@ -203,8 +218,38 @@ const PRODUCTS = [
     shots: 'Bomba profesional 4"',
     pricePiece: 250,
     unitLabel: 'Por pieza',
-    image: './img/prod-58-crisantemo-4-pulgadas.webp?v=3',
+    image: './img/prod-58-crisantemo-4-pulgadas.webp?v=4',
     alt: 'Bomba 4 pulgadas profesional FX Pirotecnia',
+    inStock: true,
+    isTempImage: false,
+    naturalPhoto: true,
+    featuredLanding: false
+  },
+  {
+    id: 'fx-crisantemo-3-trueno',
+    name: 'Bombas de trueno de 3"',
+    category: 'Trueno',
+    badge: 'Trueno · Calibre 3"',
+    shots: 'Calibre 3" · Con 3 piezas',
+    pricePiece: 0,
+    unitLabel: 'Precio pendiente',
+    image: './img/bombas-trueno-3.webp?v=1',
+    alt: 'Bombas de trueno de 3 pulgadas FX Pirotecnia',
+    inStock: true,
+    isTempImage: false,
+    naturalPhoto: true,
+    featuredLanding: false
+  },
+  {
+    id: 'fx-crisantemo-4-trueno',
+    name: 'Bombas de trueno de 4"',
+    category: 'Trueno',
+    badge: 'Trueno · Calibre 4"',
+    shots: 'Calibre 4" · Con 3 piezas',
+    pricePiece: 0,
+    unitLabel: 'Precio pendiente',
+    image: './img/bombas-trueno-4.webp?v=1',
+    alt: 'Bombas de trueno de 4 pulgadas FX Pirotecnia',
     inStock: true,
     isTempImage: false,
     naturalPhoto: true,
@@ -570,20 +615,6 @@ const PRODUCTS = [
     featuredLanding: false
   },
   {
-    id: 'fx-crisantemo-3-trueno',
-    name: 'Crisantemo de 3 pulgadas (Trueno)',
-    category: 'Trueno',
-    badge: 'Pendiente de precio y foto',
-    shots: 'Descripción pendiente',
-    pricePiece: 0,
-    unitLabel: 'Descripción y precio pendiente',
-    image: './img/imagen-temporal.svg',
-    alt: 'Crisantemo de 3 pulgadas de trueno — Pendiente de foto',
-    inStock: true,
-    isTempImage: true,
-    featuredLanding: false
-  },
-  {
     id: 'fx-crisantemo-4-pulgadas',
     name: 'Crisantemo de 4 pulgadas',
     category: 'Crisantemos',
@@ -596,20 +627,6 @@ const PRODUCTS = [
     inStock: true,
     isTempImage: false,
     naturalPhoto: true,
-    featuredLanding: false
-  },
-  {
-    id: 'fx-crisantemo-4-trueno',
-    name: 'Crisantemo de 4 pulgadas (Trueno)',
-    category: 'Trueno',
-    badge: 'Pendiente de precio y foto',
-    shots: 'Descripción pendiente',
-    pricePiece: 0,
-    unitLabel: 'Descripción y precio pendiente',
-    image: './img/imagen-temporal.svg',
-    alt: 'Crisantemo de 4 pulgadas de trueno — Pendiente de foto',
-    inStock: true,
-    isTempImage: true,
     featuredLanding: false
   },
   {
@@ -982,6 +999,27 @@ const PRODUCTS = [
     unitLabel: 'Bolsa (250 pzas)',
     image: './img/prod-36-paloma-mediana.webp?v=3',
     alt: 'Paloma mediana con 250 piezas FX Pirotecnia',
+    inStock: true,
+    isTempImage: false,
+    naturalPhoto: true,
+    featuredLanding: false
+  },
+  {
+    id: 'fx-paquete-luzcas',
+    name: 'Paquete Luzcas',
+    category: 'Paquetes',
+    badge: 'Paquete Completo',
+    shots: '4 artículos incluidos',
+    includes: [
+      'Batería 25 tiros',
+      'Crisantemo triple 6, 4 y 3"',
+      'Crisantemos de 6"',
+      'Tubo de 6"'
+    ],
+    pricePiece: 5250,
+    unitLabel: 'Paquete completo',
+    image: './img/paquete-luzcas.webp?v=1',
+    alt: 'Paquete Luzcas con Batería 25 tiros, Crisantemo triple 6, 4 y 3 pulgadas, Crisantemos de 6 pulgadas y Tubo de 6 pulgadas',
     inStock: true,
     isTempImage: false,
     naturalPhoto: true,
@@ -1543,6 +1581,9 @@ function productCardHtml(p, idx = 99) {
     : 'loading="lazy" decoding="async"';
 
   const toggleCls = opt.buttons.length > 2 ? `presentation-toggle presentation-toggle--${opt.buttons.length}` : 'presentation-toggle';
+  const includesHtml = Array.isArray(p.includes) && p.includes.length
+    ? `<ul class="product-includes">${p.includes.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>`
+    : '';
   const toggleHtml = opt.hasToggle ? `
       <div class="${toggleCls}" role="group" aria-label="Presentación de ${esc(p.name)}">
         ${opt.buttons.map((b) => `<button type="button" class="toggle-btn ${opt.key === b.key ? 'is-selected' : ''}" data-action="mode" data-mode="${esc(b.key)}" data-id="${esc(p.id)}" aria-pressed="${opt.key === b.key}" ${off}>${esc(b.label)}</button>`).join('')}
@@ -1558,6 +1599,7 @@ function productCardHtml(p, idx = 99) {
       <div>
         <div class="product-cat" data-cat-display>${esc(p.category)} · ${esc(opt.shots)}</div>
         <h3 class="product-title">${esc(p.name)}</h3>
+        ${includesHtml}
       </div>
       ${toggleHtml}
       <div class="product-footer">
@@ -1641,7 +1683,7 @@ function renderStoreCatalog() {
   const q = norm(state.query);
   const items = PRODUCTS.filter((p) => {
     if (state.category !== 'Todos' && p.category !== state.category) return false;
-    return !q || norm(`${p.name} ${p.category} ${p.badge} ${p.shots}`).includes(q);
+    return !q || norm(`${p.name} ${p.category} ${p.badge} ${p.shots} ${Array.isArray(p.includes) ? p.includes.join(' ') : ''}`).includes(q);
   });
 
   if (dom.catalogCount) {
